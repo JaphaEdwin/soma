@@ -343,6 +343,14 @@ function renderHome() {
   <div class="games">
     ${zc('mgr','story','📖','Story Packs','Free-play story scenarios — no stages, just fun thinking.', S.mgr || 0, false)}
   </div>
+  <h3 class="sect">🎮 More games</h3>
+  <div class="games">
+    <a class="gamecard" href="gamezone.html" style="text-decoration:none">
+      <div class="gicon" aria-hidden="true">🎮</div><h2>Game Zone</h2>
+      <p>Pick a game and challenge a friend in two-player games.</p>
+      <span class="gstars">Play Game Zone &rarr;</span>
+    </a>
+  </div>
   <p class="foot">Works offline on this device. Brainy can use AI too, if a grown-up switches it on with ⚙️.</p>`;
 }
 ACT.open = b => {
