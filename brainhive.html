@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BrainHive: Where little minds buzz</title>
+<title>BrainHive — Part of Soma Schools</title>
 <style>
 :root{
   --honey:#FFC43D; --honey-d:#E0A21E; --honey-l:#FFF3D6;
@@ -449,6 +449,9 @@ h1,h2,h3,.brand,.gamecard h2,.sect,.tier h2,.trackcard h3,.modecard h3{color:#0B
 .buzz-opt.no{background:#FBE2D8;border-color:#C23A2A;color:#8a2a1e}
 .buzz-win,.buzz-miss{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .btn.full{width:100%;justify-content:center}
+.gamecard.gamezone .gicon{background:#DEE6EE}
+#s-gamezone{position:relative;min-height:400px}
+#s-gamezone .gz-frame{width:100%;border:none;border-radius:18px;min-height:80vh;background:var(--card);box-shadow:0 6px 20px rgba(11,61,38,.10)}
 </style>
 </head>
 <body>
@@ -473,6 +476,7 @@ h1,h2,h3,.brand,.gamecard h2,.sect,.tier h2,.trackcard h3,.modecard h3{color:#0B
   <section id="s-stage" class="screen hidden"></section>
   <section id="s-school" class="screen hidden"></section>
   <section id="s-mgr" class="screen hidden"></section>
+  <section id="s-gamezone" class="screen hidden"></section>
   <section id="s-comp" class="screen hidden"></section>
   <section id="s-warmup" class="screen hidden"></section>
 </main>
@@ -560,9 +564,9 @@ ACT.modalClose = closeModal;
 
 /* ---------- stars (shared by all games, no cap) ---------- */
 function reloadState() {
-  S = Object.assign({ total: 0, word: 0, think: 0, puzzle: 0, spark: 0, team: 0, stage: 0, school: 0, mgr: 0 }, store.get('stars', {}));
+  S = Object.assign({ total: 0, word: 0, think: 0, puzzle: 0, spark: 0, team: 0, stage: 0, school: 0, mgr: 0, gamezone: 0 }, store.get('stars', {}));
 }
-let S = Object.assign({ total: 0, word: 0, think: 0, puzzle: 0, spark: 0, team: 0, stage: 0, school: 0, mgr: 0 }, store.get('stars', {}));
+let S = Object.assign({ total: 0, word: 0, think: 0, puzzle: 0, spark: 0, team: 0, stage: 0, school: 0, mgr: 0, gamezone: 0 }, store.get('stars', {}));
 function renderStars(pop) {
   $('#starNum').textContent = S.total;
   if (pop) { const p = $('#starPill'); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); }
@@ -799,6 +803,7 @@ function renderHome() {
       <span class="chip sub" style="cursor:pointer" data-act="changeClassHome">📚 ${ThinkCfg.cls() || 'P4'} ${ThinkCfg.teacher() ? '🧑‍🏫' : ''} ✏️</span>
       ${streakHtml}
       <span class="xp-level-badge">⚡ ${xpLabel()}</span>
+      ${Adaptive.samples() >= 3 ? '<span class="chip time">🎯 Brainy\'s pick: ' + Adaptive.levelLabel() + '</span>' : ''}
       <button class="btn sm" data-act="switchProfile">Switch player</button>
     </div>
     <div style="max-width:300px;margin:8px auto">${xpBarHtml}</div>
@@ -825,6 +830,10 @@ function renderHome() {
   <div class="games">
     ${zc('mgr','story','📖','Story Packs','Free-play story scenarios — no stages, just fun thinking.', S.mgr || 0, false)}
   </div>
+  <h3 class="sect">🎮 Game Zone</h3>
+  <div class="games">
+    ${zc('gamezone','gamezone','🎮','Game Zone','10 multiplayer quiz games — movies, brands, trivia & more!', S.gamezone || 0, false)}
+  </div>
   <p class="foot">Works offline on this device. Brainy can use AI too, if a grown-up switches it on with ⚙️.</p>`;
 }
 ACT.open = b => {
@@ -833,6 +842,7 @@ ACT.open = b => {
   if (g === 'word') SpellA.open();
   else if (g === 'think') ThinkA.open();
   else if (g === 'story') Mgr.open();
+  else if (g === 'gamezone') openGameZone();
   else if (ZONES[g]) Academy.open(g);
 };
 
@@ -995,6 +1005,10 @@ const AI = {
   cfg: Object.assign({ provider: 'none' }, store.global('ai', {})),
   last: 0, cool: 0, state: 'off',
   P: {
+    worker: {
+      short: 'Soma', name: 'Soma backend (recommended — no key in the browser)', base: '', model: '', key: false, gap: 1200,
+      help: 'The safe choice for a public website. Paste your Soma Worker address (from Cloudflare) in the "service address" box below. The API key stays on the server, Brainy adapts to each child, and nothing secret is stored in this browser.'
+    },
     gemini: {
       short: 'Gemini', name: 'Google Gemini (free key)', base: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-3.1-flash-lite', key: true, gap: 4500,
       help: 'Get a free key: open aistudio.google.com, sign in with a Google account and choose "Get API key". Free keys have small per-minute and per-day limits, and Google may use free-tier prompts to improve its products.'
@@ -1020,6 +1034,7 @@ const AI = {
     const c = AI.cfg, p = AI.P[c.provider];
     if (!p) return false;
     if (p.key && !c.key) return false;
+    if (c.provider === 'worker' && !c.base) return false;
     if (c.provider === 'custom' && !(c.base && c.model)) return false;
     return true;
   }
@@ -1045,6 +1060,18 @@ async function aiCall(o) {
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), o.timeout || 20000);
   try {
     let res, text;
+    if (c.provider === 'worker') {
+      res = await fetch(aiBase(), {
+        method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ system: o.system, user: o.user, max: o.max || 800, json: !!o.json })
+      });
+      if (res.status === 429) { AI.cool = Date.now() + 60000; throw new Error('limit'); }
+      if (!res.ok) { let b = ''; try { b = (await res.text()).slice(0, 200); } catch (e) { } throw new Error('http ' + res.status + ' ' + b); }
+      const dw = await res.json();
+      const tw = dw.text || '';
+      if (!tw || !String(tw).trim()) throw new Error('empty');
+      return String(tw).trim();
+    }
     if (c.provider === 'gemini') {
       res = await fetch(aiBase() + '/models/' + encodeURIComponent(aiModel()) + ':generateContent', {
         method: 'POST', signal: ctl.signal,
@@ -1094,7 +1121,7 @@ const RUDE = /\b(stupid|idiot|dumb|shit|fuck|damn|bitch|sex|kill|hate you)\b/i;
 async function brainyAsk(task) {
   if (AI.on()) {
     try {
-      const raw = await aiCall({ system: BRAINY_SYS() + (task.sys ? ' ' + task.sys : ''), user: task.user, max: task.max, json: task.json });
+      const raw = await aiCall({ system: BRAINY_SYS() + Adaptive.aiContext() + (task.sys ? ' ' + task.sys : ''), user: task.user, max: task.max, json: task.json });
       setChip('ok'); return { text: task.json ? raw : cleanText(raw), raw, ai: true };
     } catch (e) {
       console.warn('Brainy AI fell back to offline:', e && e.message);
@@ -1120,7 +1147,7 @@ ACT.settings = () => {
 
 function settingsForm() {
   const c = AI.cfg, prov = c.provider || 'none';
-  const opts = ['none', 'gemini', 'groq', 'openrouter', 'ollama', 'custom'].map(k =>
+  const opts = ['none', 'worker', 'gemini', 'groq', 'openrouter', 'ollama', 'custom'].map(k =>
     `<option value="${k}" ${k === prov ? 'selected' : ''}>${k === 'none' ? 'No AI: offline Brainy only' : AI.P[k].name}</option>`).join('');
   openModal(`<h2>⚙️ Brainy's AI helper</h2>
     <p class="muted small">BrainHive works fully offline. Switch AI on only if you want Brainy to write fresh feedback. Only the question and the child's typed answer are sent, never names.</p>
@@ -1609,10 +1636,10 @@ const Spell = {
     inp.disabled = true; $('#spCheck').disabled = true;
     const fb = $('#spFb');
     if (right) {
-      st.score++; SFX.play('correct');
+      st.score++; SFX.play('correct'); Adaptive.record(true);
       fb.innerHTML = `<div class="fb good">🎉 Yes! <span class="letters">${esc(w.w)}</span> is spelled correctly.</div>`;
     } else {
-      st.miss.push(w); SFX.play('wrong');
+      st.miss.push(w); SFX.play('wrong'); Adaptive.record(false);
       const letters = w.w.split('').map((ch, i) => `<b class="${a[i] && a[i].toLowerCase() === ch.toLowerCase() ? 'ok' : 'no'}">${esc(ch)}</b>`).join('');
       fb.innerHTML = `<div class="fb bad">${timeUp && !a ? '⏰ Time is up! ' : 'Nearly! '}The word is <span class="letters">${letters}</span>
         <div class="small mt" id="spTip">Brainy is thinking<span class="bubble thinking" style="background:none;border:none;padding:0"></span></div></div>`;
@@ -2680,7 +2707,7 @@ const Academy = {
   marking() { const sb = $('#acSubmit'); if (sb) sb.disabled = true; $('#acRes').innerHTML = `<div class="brainy mt"><div class="avatar">🤖</div><div class="bubble thinking">The coach is marking</div></div>`; },
   renderResult(res) {
     const S2 = Academy.st, sc = S2.cur; S2.res = res; S2.pick = res.stars;
-    SFX.play(res.stars >= 2 ? 'correct' : 'wrong');
+    SFX.play(res.stars >= 2 ? 'correct' : 'wrong'); Adaptive.record(res.stars >= 2);
     $('#acSubmitRow').classList.add('hidden');
     $('#acRes').innerHTML = `<div class="result">
       <div class="stars-row big">${[1, 2, 3].map(k => `<span class="${k <= res.stars ? 'got' : 'off'}">⭐</span>`).join('')}</div>
@@ -3562,6 +3589,7 @@ const Buzz = {
   answer(o) {
     const q = Buzz.cur; if (!q) return;
     store.set('buzz-done', Buzz.today());
+    Adaptive.record(o === q.a);
     document.querySelectorAll('.buzz-opt').forEach(btn => { btn.disabled = true; if (btn.dataset.o === q.a) btn.classList.add('ok'); else if (btn.dataset.o === o) btn.classList.add('no'); });
     const fb = $('#buzzFb');
     if (o === q.a) {
@@ -3585,6 +3613,53 @@ function postClass() {
   renderHome(); show('home');
   if (!Tutorial.shown()) Tutorial.start();
 }
+
+/* ---------- Game Zone (embedded multiplayer quiz games) ---------- */
+function openGameZone() {
+  const diff = Adaptive.diff();
+  const name = Profile.current || 'Player';
+  show('gamezone');
+  $('#s-gamezone').innerHTML = `
+    <div class="crumb"><button class="btn sm" data-act="home">← Back</button><h2>🎮 Game Zone</h2></div>
+    <iframe class="gz-frame" id="gzFrame" src="gamezone.html" sandbox="allow-scripts allow-same-origin" allow="autoplay"></iframe>`;
+  const frm = $('#gzFrame');
+  frm.onload = () => { try { frm.contentWindow.postMessage({ type: 'brainhive-init', player: name, difficulty: diff, autoStart: true }, '*'); } catch (e) { } };
+}
+window.addEventListener('message', e => {
+  if (!e.data || e.data.source !== 'gamezone') return;
+  if (e.data.type === 'gamezone-scores') { const total = (e.data.p1 || 0) + (e.data.p2 || 0); addStars('gamezone', Math.max(1, Math.round(total / 20))); }
+  if (e.data.type === 'gamezone-exit') { goHome(true); }
+});
+
+/* ---------- Adaptive difficulty (offline, per child) ---------- */
+const Adaptive = {
+  key: 'adaptive',
+  load() { return Object.assign({ hist: [], score: 55 }, store.get(Adaptive.key, {})); },
+  record(ok) {
+    const d = Adaptive.load();
+    d.hist.push(ok ? 1 : 0); if (d.hist.length > 12) d.hist.shift();
+    let s = 0, w = 0; d.hist.forEach((v, i) => { const wt = i + 1; s += v * wt; w += wt; });
+    d.score = w ? Math.round((s / w) * 100) : 55;
+    store.set(Adaptive.key, d);
+    return d;
+  },
+  score() { return Adaptive.load().score; },
+  samples() { return Adaptive.load().hist.length; },
+  level() { const s = Adaptive.score(); return s >= 75 ? 'expert' : s >= 45 ? 'stretch' : 'starter'; },
+  levelLabel() { return { starter: 'Starter', stretch: 'Stretch', expert: 'Expert' }[Adaptive.level()]; },
+  diff() {
+    if (Adaptive.samples() < 3) { const b = ClassBand.get(); return b === 'lower' ? 'easy' : b === 'upper' ? 'hard' : 'medium'; }
+    const s = Adaptive.score(); return s >= 70 ? 'hard' : s >= 40 ? 'medium' : 'easy';
+  },
+  aiContext() {
+    const n = Adaptive.samples(); if (n < 3) return '';
+    const s = Adaptive.score();
+    const how = s >= 75 ? 'doing very well lately — stretch them with a slightly harder idea or follow-up question'
+      : s >= 45 ? 'doing okay — keep the challenge at their current level'
+      : 'finding things tricky right now — be extra warm and encouraging, and keep it simple';
+    return ' For context, this child has been ' + how + '.';
+  }
+};
 
 /* ================= BOOT ================= */
 Voice.init();
