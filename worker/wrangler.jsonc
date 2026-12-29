@@ -1,0 +1,8 @@
+{
+  "name": "soma-brainy",
+  "main": "./brainy-worker.js",
+  "compatibility_date": "2026-12-28",
+  "vars": {
+    "ALLOW_ORIGIN": "https://YOUR-USERNAME.github.io"
+  }
+}
