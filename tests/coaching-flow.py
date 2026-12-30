@@ -40,12 +40,16 @@ with sync_playwright() as p:
     assert page.locator('.coach-player').count()==2
     assert page.locator('#coachReason').is_hidden()
     assert page.locator('.coach-wallet').inner_text()=='Club budget\nUGX 10,000,000'
+    assert not page.locator('#toast').evaluate('(el)=>el.classList.contains("show")')
     for width in [320,375,390,540,768,1024,1440]:
         page.set_viewport_size({'width':width,'height':1000})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),f'Overflow at {width}'
         assert page.locator('.coach-comparison thead th').count()==2
     capture('scouting-desktop.png')
     page.set_viewport_size({'width':390,'height':844})
+    for selector in ['.coach-back','#coachRead','#coachPrevious','#coachNext','.coach-definition summary','.coaching-active #topbar .iconbtn']:
+        for box in page.locator(selector).evaluate_all('(els)=>els.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height}))'):
+            assert box['height']>=44,(selector,box)
     assert page.locator('.coach-cost-row').evaluate('(el)=>el.getBoundingClientRect().bottom') <= 844
     page.locator('.coach-player').nth(1).click()
     assert page.locator('#coachReason').is_hidden()
@@ -75,8 +79,17 @@ with sync_playwright() as p:
     assert page.locator('input[name="mopt"]:checked').evaluate('(el)=>el===document.activeElement')
     page.keyboard.press('ArrowLeft')
     page.locator('#coachExplain').click()
+    assert page.locator('#coachDecisionDialog').is_visible()
     assert page.locator('#coachReason').is_visible()
+    assert page.locator('#coachReasonClose').is_visible()
+    assert page.locator('#mText').evaluate('(el)=>parseFloat(getComputedStyle(el).fontSize)')>=16
+    capture('reason-mobile.png')
+    page.keyboard.press('Escape')
+    assert page.locator('#coachDecisionDialog').is_hidden()
+    assert page.locator('#coachExplain').evaluate('(el)=>el===document.activeElement')
+    page.locator('#coachExplain').click()
     page.locator('#mText').fill('He keeps the ball with 88 percent passing and saves money.')
+    page.keyboard.press('Escape')
     page.locator('[data-coach-line="0"]').click()
     assert page.locator('#mText').input_value().startswith('He keeps the ball')
     assert page.locator('input[name="mopt"]:checked').input_value()=='0'
@@ -84,11 +97,17 @@ with sync_playwright() as p:
     assert page.locator('#coachSelected').inner_text()=='You picked Player Y.'
     assert page.locator('#mText').input_value().startswith('He keeps the ball')
     page.locator('.coach-player').nth(0).click()
+    page.locator('#coachExplain').click()
     page.locator('#mText').fill('one')
     page.locator('#mSubmit').click()
     assert 'few words' in page.locator('#toast').inner_text()
     page.locator('#mText').fill('He keeps the ball with 88 percent passing and saves money.')
     page.locator('#mSubmit').click()
+    assert page.locator('.coach-result').is_visible()
+    assert page.locator('#coachDecisionDialog').is_visible()
+    assert page.locator('#coachReason').is_hidden()
+    assert page.locator('#coachReasonClose').is_hidden()
+    page.keyboard.press('Escape')
     assert page.locator('.coach-result').is_visible()
     assert page.locator('input[name="mopt"]').nth(0).is_disabled()
     assert page.locator('#mText').get_attribute('readonly') is not None
@@ -101,6 +120,8 @@ with sync_playwright() as p:
     capture('decision-mobile.png')
     page.locator('[data-act="mgConfirm"]').click()
     assert page.get_by_role('heading',name='Player X joins your team.').is_visible()
+    assert page.locator('.coach-decision-dialog').count()==0
+    assert not page.locator('#toast').evaluate('(el)=>el.classList.contains("show")')
     assert page.evaluate('Mgr.st.cash')==6000000
     assert page.evaluate('Mgr.st.morale')==58
     assert page.evaluate('Mgr.st.log.length')==1
@@ -136,6 +157,7 @@ with sync_playwright() as p:
     page.locator('#mText').fill('He passes well and costs less money.')
     page.locator('#mSubmit').click()
     assert page.locator('#mSubmit').is_disabled()
+    page.locator('#coachReasonClose').click()
     page.locator('.coach-back').click()
     assert page.locator('#cmYes').is_visible()
     page.locator('[data-act="modalClose"]').click()

@@ -23,6 +23,11 @@ const CoachingScene = {
     return `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="${path}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   },
 
+  clearStatus() {
+    const toast = document.querySelector('#toast');
+    if (toast) { toast.classList.remove('show'); toast.textContent = ''; }
+  },
+
   header(cash, current, total) {
     return `<div class="coach-toolbar">
       <button class="coach-back" data-act="home">${CoachingScene.arrow('left')}<span>Hive</span></button>
@@ -32,6 +37,7 @@ const CoachingScene = {
   },
 
   render({ c, cash, current, total }) {
+    CoachingScene.clearStatus();
     return `<div class="coach-game">
       ${CoachingScene.header(cash, current, total)}
       <div class="coach-title-row"><h1>Build your midfield.</h1><span>Lugogo · Before the tournament</span></div>
@@ -69,14 +75,19 @@ const CoachingScene = {
           </fieldset>
           <div id="coachChoiceAction" class="coach-choice-action" hidden><button id="coachExplain" class="btn primary" type="button">Explain your choice ${CoachingScene.arrow()}</button></div>
           <details class="coach-definition"><summary>What does “passes completed” mean?</summary><p>It’s how often a pass reaches a teammate. 88% means 88 out of every 100 passes reach a teammate.</p></details>
-          <div id="coachReason" class="coach-reason" hidden>
-            <div class="coach-reason-title"><span class="coach-small-check" aria-hidden="true">✓</span><h3 id="coachSelected"></h3></div>
-            <label for="mText">What helped you decide?</label>
-            <p id="coachReasonHelp">Tell your grown-up first. Then write a short reason.</p>
-            <textarea id="mText" rows="2" maxlength="2000" aria-describedby="coachReasonHelp"></textarea>
-            <div id="mSubmitRow"><button class="btn primary" id="mSubmit" data-act="mgSubmit">Check my decision ${CoachingScene.arrow()}</button></div>
-          </div>
-          <div id="mRes" tabindex="-1" aria-live="polite"></div>
+          <dialog id="coachDecisionDialog" class="coach-decision-dialog" aria-labelledby="coachReasonTitle">
+            <div class="coach-dialog-shell">
+              <button id="coachReasonClose" class="coach-dialog-close" type="button">${CoachingScene.arrow('left')}<span>Back to players</span></button>
+              <div id="coachReason" class="coach-reason" hidden>
+                <div class="coach-reason-title"><span class="coach-small-check" aria-hidden="true">✓</span><h3 id="coachSelected"></h3></div>
+                <label id="coachReasonTitle" for="mText">What helped you decide?</label>
+                <p id="coachReasonHelp">Tell your grown-up first. Then write a short reason.</p>
+                <textarea id="mText" rows="3" maxlength="2000" aria-describedby="coachReasonHelp"></textarea>
+                <div id="mSubmitRow"><button class="btn primary" id="mSubmit" data-act="mgSubmit">Check my decision ${CoachingScene.arrow()}</button></div>
+              </div>
+              <div id="mRes" tabindex="-1" aria-live="polite"></div>
+            </div>
+          </dialog>
         </section>
       </div>
     </div>`;
@@ -88,6 +99,10 @@ const CoachingScene = {
     const lineButtons = [...root.querySelectorAll('[data-coach-line]')];
     const previous = root.querySelector('#coachPrevious');
     const next = root.querySelector('#coachNext');
+    const dialog = root.querySelector('#coachDecisionDialog');
+    const reason = root.querySelector('#coachReason');
+    const choiceAction = root.querySelector('#coachChoiceAction');
+    const closeReasonButton = root.querySelector('#coachReasonClose');
     const setLine = index => {
       stopReading();
       lineIndex = Math.max(0, Math.min(c.dialogue.length - 1, index));
@@ -99,6 +114,25 @@ const CoachingScene = {
       lineButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === lineIndex)));
       previous.disabled = lineIndex === 0;
       next.innerHTML = `${lineIndex === c.dialogue.length - 1 ? 'Choose' : 'Next'} ${CoachingScene.arrow()}`;
+    };
+    const closeReason = () => {
+      if (root.querySelector('.coach-result')) return;
+      explaining = false;
+      dialog.close();
+      reason.hidden = true;
+      choiceAction.hidden = false;
+      root.querySelector('#coachExplain').focus({ preventScroll: true });
+    };
+    const openReason = () => {
+      CoachingScene.clearStatus();
+      explaining = true;
+      choiceAction.hidden = true;
+      reason.hidden = false;
+      closeReasonButton.hidden = false;
+      dialog.classList.remove('has-result');
+      dialog.setAttribute('aria-labelledby', 'coachReasonTitle');
+      if (!dialog.open) dialog.showModal();
+      root.querySelector('#mText').focus({ preventScroll: true });
     };
     lineButtons.forEach(button => button.addEventListener('click', () => setLine(Number(button.dataset.coachLine))));
     previous.addEventListener('click', () => setLine(lineIndex - 1));
@@ -113,18 +147,21 @@ const CoachingScene = {
     });
     root.querySelectorAll('input[name="mopt"]').forEach(radio => radio.addEventListener('change', () => {
       const player = c.opts[Number(radio.value)];
-      root.querySelector('#coachReason').hidden = !explaining;
-      root.querySelector('#coachChoiceAction').hidden = explaining;
+      reason.hidden = !explaining;
+      choiceAction.hidden = explaining;
       root.querySelector('#coachExplain').innerHTML = `Continue with ${esc(player.label)} ${CoachingScene.arrow()}`;
       root.querySelector('#coachSelected').textContent = `You picked ${player.label}.`;
       root.querySelectorAll('.coach-radio-mark').forEach((mark, i) => { mark.textContent = i === Number(radio.value) ? '✓' : ''; });
     }));
-    root.querySelector('#coachExplain').addEventListener('click', () => {
-      explaining = true;
-      root.querySelector('#coachChoiceAction').hidden = true;
-      root.querySelector('#coachReason').hidden = false;
-      root.querySelector('#mText').focus({ preventScroll: true });
-      root.querySelector('#coachReason').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    root.querySelector('#coachExplain').addEventListener('click', openReason);
+    root.querySelector('#mText').addEventListener('input', () => CoachingScene.clearStatus());
+    closeReasonButton.addEventListener('click', closeReason);
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      if (!root.querySelector('.coach-result')) closeReason();
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog && !root.querySelector('.coach-result')) closeReason();
     });
   },
 
@@ -136,8 +173,15 @@ const CoachingScene = {
 
   renderResult(root, { c, res, cash }) {
     const selected = c.opts[Number(root.querySelector('input[name="mopt"]:checked').value)];
+    const dialog = root.querySelector('#coachDecisionDialog');
+    CoachingScene.clearStatus();
     CoachingScene.setLocked(root, true);
     root.querySelector('#mSubmitRow').classList.add('hidden');
+    root.querySelector('#coachReason').hidden = true;
+    root.querySelector('#coachReasonClose').hidden = true;
+    dialog.classList.add('has-result');
+    dialog.setAttribute('aria-labelledby', 'coachResultTitle');
+    if (!dialog.open) dialog.showModal();
     const result = root.querySelector('#mRes');
     result.innerHTML = `<section class="coach-result" aria-labelledby="coachResultTitle">
       <div class="coach-result-heading"><div><p class="coach-kicker">YOUR DECISION</p><h2 id="coachResultTitle">Let’s talk it through.</h2></div><div class="coach-score">${res.score}<span>/ 10 points</span></div></div>
@@ -152,11 +196,12 @@ const CoachingScene = {
         <p class="coach-adjusted-score" id="coachAdjustedScore" aria-live="polite">Awarding ${res.score} out of 10 points.</p>
       </details>
     </section>`;
+    dialog.scrollTop = 0;
     result.focus({ preventScroll: true });
-    result.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   },
 
   renderSigning({ c, res, cash, current, total }) {
+    CoachingScene.clearStatus();
     const selected = c.opts[res.choice];
     return `<div class="coach-game">
       ${CoachingScene.header(cash, current, total)}
