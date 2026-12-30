@@ -1595,9 +1595,14 @@ const PACKS = {
         pillar: 'Critical Thinking', color: '#5B3FB5', obj: 'Study the scouting numbers, manage the budget and work out what is going wrong on the pitch.',
         ch: [
           {
-            id: 'c11', title: 'Scouting data and budget', subjects: ['Mathematics'], mins: 3, kind: 'choice',
+            id: 'c11', title: 'Scouting data and budget', subjects: ['Mathematics'], mins: 3, kind: 'choice', scene: 'scouting',
+            dialogue: [
+              { short: 'Briefing', speaker: 'Assistant coach', portrait: 'assistant', text: 'Coach! Tomorrow we play at Lugogo. We need a midfielder who helps us keep the ball.' },
+              { short: 'Scout A', speaker: 'Scout A', portrait: 'scout-a', text: 'Here’s Player X. He completes 88% of his passes and scores once every 3 games.' },
+              { short: 'Scout B', speaker: 'Scout B', portrait: 'scout-b', text: 'Meet Player Y. He scores once every 2 games and completes 55% of his passes.' }
+            ],
             prompt: `We need a central midfielder before tomorrow's tournament at Lugogo.\n\nScout A recommends Player X: he scores 1 goal every 3 games, completes 88% of his passes, and costs 4,000,000 UGX.\n\nScout B recommends Player Y: he scores 1 goal every 2 games, completes 55% of his passes, and costs 4,500,000 UGX.\n\nWhich player fits a possession-based midfield better, and why?`,
-            opts: [{ label: 'Player X', detail: '1 goal in 3 games · 88% of passes · 4,000,000 UGX', cost: 4000000, pts: 5 }, { label: 'Player Y', detail: '1 goal in 2 games · 55% of passes · 4,500,000 UGX', cost: 4500000, pts: 2 }],
+            opts: [{ label: 'Player X', detail: '1 goal in 3 games · 88% of passes · 4,000,000 UGX', cost: 4000000, pts: 5, passes: 88, goals: 1, games: 3, portrait: 'player-x' }, { label: 'Player Y', detail: '1 goal in 2 games · 55% of passes · 4,500,000 UGX', cost: 4500000, pts: 2, passes: 55, goals: 1, games: 2, portrait: 'player-y' }],
             keys: [['passing accuracy (88% against 55%)', ['88', '55', 'pass', 'retain', 'keep the ball', 'possession', 'lose the ball']], ['the money saved (500,000 UGX)', ['500,000', '500000', 'save', 'cheaper', 'less money', 'costs less']], ['what a midfielder is for', ['link', 'midfielder', 'job', 'control', 'midfield']]], need: 2,
             ideal: `Player X. A central midfielder's main job is keeping the ball and linking play. 88% pass completion is far better than 55%, which loses the ball nearly half the time. Player X also costs 500,000 UGX less.`
           },
@@ -2669,14 +2674,15 @@ const Mgr = {
     const P = PACKS[Mgr.pack], rs = Mgr.mode === 'all' ? [0, 1, 2, 3] : [+Mgr.mode], queue = [];
     rs.forEach(r => P.rounds[r].ch.forEach(c => queue.push({ r, c })));
     Mgr.st = { P, queue, i: 0, morale: 50, cash: P.startCash, log: [], lastRound: -1, done: false, mode: Mgr.mode, name: Mgr.name || 'Manager', reward: Mgr.reward };
-    leaveGuard = () => Mgr.st && !Mgr.st.done && Mgr.st.i > 0;
+    leaveGuard = () => Mgr.st && !Mgr.st.done && (Mgr.st.i > 0 || (Mgr.st.cur && Mgr.st.cur.c.scene === 'scouting' && !!$('#s-mgr input[name="mopt"]:checked')));
     Mgr.next();
   },
   next() {
     const s = Mgr.st;
     if (s.i >= s.queue.length) { Mgr.finish(); return; }
     const it = s.queue[s.i];
-    if (it.r !== s.lastRound) { s.lastRound = it.r; Mgr.renderIntro(it.r); } else Mgr.renderChallenge();
+    if (it.c.scene === 'scouting') { s.lastRound = it.r; Mgr.renderChallenge(); }
+    else if (it.r !== s.lastRound) { s.lastRound = it.r; Mgr.renderIntro(it.r); } else Mgr.renderChallenge();
   },
   dash() {
     const s = Mgr.st, P = s.P, pct = Math.max(0, Math.min(100, s.morale / 130 * 100));
@@ -2700,6 +2706,16 @@ const Mgr = {
   renderChallenge() {
     const s = Mgr.st, { r, c } = s.queue[s.i], P = s.P, R = P.rounds[r];
     s.cur = { c, r }; s.busy = false; Mgr.stopTimer();
+    if (c.scene === 'scouting') {
+      const root = $('#s-mgr');
+      root.innerHTML = CoachingScene.render({ c, cash: s.cash, current: s.i + 1, total: s.queue.length });
+      CoachingScene.bind(root, c, {
+        read: text => { if (!Voice.say(text, 0.9)) toast('Read aloud is not available in this browser right now.'); },
+        stopReading: () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+      });
+      window.scrollTo(0, 0);
+      return;
+    }
     const aloud = c.kind === 'timed' ? '' : '<div class="aloud">🗣️ Say your answer aloud to your grown-up first. Then type a short version.</div>';
     let body = '';
     const reason = ph => `<label class="lbl" for="mText">${ph}</label><textarea id="mText" placeholder="Type here..."></textarea>`;
@@ -2780,10 +2796,15 @@ const Mgr = {
         const sel = $('input[name="mopt"]:checked'), why = val('#mText');
         if (!sel) { toast('Choose a player first.'); return; }
         if (words(why) < 3) { toast('Tell us why, in a few words.'); $('#mText').focus(); return; }
-        s.busy = true; Mgr.marking();
+        s.busy = true;
+        if (c.scene === 'scouting') {
+          CoachingScene.setLocked($('#s-mgr'), true);
+          if ('speechSynthesis' in window) speechSynthesis.cancel();
+        }
+        Mgr.marking();
         const o = c.opts[+sel.value];
         const m = await markText(P, c, why, 5, `The child chose "${o.label}". The choice is scored separately; score only the reasoning.`);
-        res = { parts: [['Your choice: ' + o.label, o.pts, 5], ['Your reasons', m.score, 5]], praise: m.praise, tip: o.pts < 5 ? `Look again at the numbers. ${c.opts.find(x => x.pts === 5).label} was the better choice. ${m.tip}` : m.tip, ai: m.ai, cash: -o.cost };
+        res = { parts: [['Your choice: ' + o.label, o.pts, 5], ['Your reasons', m.score, 5]], praise: m.praise, tip: o.pts < 5 ? `Look again at the numbers. ${c.opts.find(x => x.pts === 5).label} was the better choice. ${m.tip}` : m.tip, ai: m.ai, cash: -o.cost, choice: Number(sel.value) };
       } else if (c.kind === 'num') {
         const raw = val('#mNum').replace(/[^0-9.]/g, ''), why = val('#mText');
         if (!raw) { toast('Type your answer first.'); $('#mNum').focus(); return; }
@@ -2827,7 +2848,8 @@ const Mgr = {
         const n = $$('.rub:checked').length, score = 4 + 2 * n;
         res = { parts: [['Grown-up checklist (' + n + ' of ' + c.rubric.length + ')', score, 10]], praise: n === c.rubric.length ? 'Fantastic. You ticked every box!' : n ? 'A good start. You covered ' + n + ' of the three ideas.' : 'Brave speaking! Let us aim for more next time.', tip: n === c.rubric.length ? 'Now try it again without looking at the question!' : 'Next time, try to: ' + c.rubric.find((x, i) => !$$('.rub')[i].checked).replace(/"/g, '') + '.', ai: false, cash: 0 };
       }
-    } catch (e) { console.error(e); s.busy = false; toast('Something went wrong. Please try again.'); const rs = $('#mRes'); if (rs) rs.innerHTML = ''; return; }
+    } catch (e) { console.error(e); if (Mgr.st !== s || current !== 'mgr') return; s.busy = false; if (c.scene === 'scouting') CoachingScene.setLocked($('#s-mgr'), false); toast('Something went wrong. Please try again.'); const rs = $('#mRes'); if (rs) rs.innerHTML = ''; return; }
+    if (Mgr.st !== s || s.cur.c !== c || current !== 'mgr') return;
     res.score = Math.min(10, res.parts.reduce((a, p) => a + p[1], 0));
     Mgr.renderResult(res);
   },
@@ -2838,6 +2860,10 @@ const Mgr = {
   renderResult(res) {
     const s = Mgr.st, c = s.cur.c; s.res = res; s.pick = res.score;
     SFX.play(res.score >= 6 ? 'correct' : 'wrong');
+    if (c.scene === 'scouting') {
+      CoachingScene.renderResult($('#s-mgr'), { c, res, cash: s.cash });
+      return;
+    }
     $('#mSubmitRow').classList.add('hidden');
     $('#mRes').innerHTML = `<div class="result">
       <div class="score">${res.score} / 10</div>
@@ -2855,7 +2881,15 @@ const Mgr = {
     const s = Mgr.st, { c, r } = s.cur, res = s.res; if (!res) return;
     s.morale += s.pick; s.cash += res.cash || 0;
     s.log.push({ id: c.id, title: c.title, pillar: s.P.rounds[r].pillar, score: s.pick, cash: res.cash || 0 });
-    s.res = null; s.i++; Mgr.next();
+    s.res = null; s.i++;
+    if (c.scene === 'scouting') {
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      $('#s-mgr').innerHTML = CoachingScene.renderSigning({ c, res, cash: s.cash, current: s.i, total: s.queue.length });
+      window.scrollTo(0, 0);
+      $('#coachSigningTitle').focus({ preventScroll: true });
+      return;
+    }
+    Mgr.next();
   },
   finish() {
     const s = Mgr.st, P = s.P; s.done = true; leaveGuard = null;
@@ -2902,8 +2936,17 @@ ACT.mgStart = () => Mgr.start();
 ACT.mgGo = () => Mgr.renderChallenge();
 ACT.readMgrStory = () => { const c = Mgr.st && Mgr.st.cur && Mgr.st.cur.c; if (c) Voice.say(c.prompt, 0.9); };
 ACT.mgSubmit = () => Mgr.submit();
-ACT.mgPick = b => { Mgr.st.pick = +b.dataset.v; $$('#mScores button').forEach(x => x.classList.toggle('on', x === b)); };
+ACT.mgPick = b => {
+  Mgr.st.pick = +b.dataset.v;
+  $$('#mScores button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+  const award = $('#coachAdjustedScore');
+  if (award) {
+    award.textContent = `Awarding ${Mgr.st.pick} out of 10 points.`;
+    $('#s-mgr .coach-score').innerHTML = `${Mgr.st.pick}<span>/ 10 points</span>`;
+  }
+};
 ACT.mgConfirm = () => Mgr.confirm();
+ACT.mgContinueStory = () => Mgr.next();
 ACT.mgTmrStart = () => Mgr.timerStart();
 ACT.mgTmrDone = () => Mgr.timerDone(false);
 ACT.mgPrint = () => Mgr.print();
