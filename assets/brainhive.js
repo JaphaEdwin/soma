@@ -35,14 +35,17 @@ const Profile = {
   showPicker() {
     show('home');
     const names = Profile.list();
-    const ordered = ['Hazel', 'Lucas'].concat(names.filter(n => n !== 'Hazel' && n !== 'Lucas'));
+    const ordered = names;
     $('#s-home').innerHTML = `
     <div class="profile-picker">
-      <div class="brainy"><div class="avatar">🐝</div><div class="bubble">Welcome to the hive! Whose bee are you today?</div></div>
+      <p class="hive-kicker">BRAINHIVE / YOUR SPACE TO EXPLORE</p>
+      <h1>${names.length ? 'Who’s playing today?' : 'Hello, curious mind.'}</h1>
+      <p class="picker-intro">${names.length ? 'Pick your bee to continue, or create one for another player.' : 'Make a bee, choose your class and find your first challenge.'}</p>
       <div class="pickgrid">
         ${ordered.map(n => `<button class="beecard" data-act="pickProfile" data-name="${esc(n)}">${beeAv(n, 66)}<span>${esc(n)}</span></button>`).join('')}
-        <button class="beecard new" data-act="newProfile"><span class="plus">+</span><span>New bee</span></button>
+        <button class="beecard new" data-act="newProfile"><span class="plus">+</span><span>${names.length ? "New bee" : "Make your bee"}</span></button>
       </div>
+      <p class="picker-note">Your progress stays in this browser on this device.</p>
     </div>`;
   }
 };
@@ -210,7 +213,7 @@ const ClassBand = {
 function contentSet() { const c = store.get('thinkclass', '') || ''; const k = ThinkCfg.cls() || c || 'P4'; return (k === 'P3' || k === 'P4') ? 'p3p4' : k.toLowerCase(); }
 const READY_SETS = ['p3p4', 'p5'];
 function contentReady() { return READY_SETS.includes(contentSet()); }
-function comingSoon() { toast((ThinkCfg.cls() || '') + ' challenges are coming soon. Try the Thinking Lab!'); }
+function comingSoon() { toast((ThinkCfg.cls() || '') + ' activities are unavailable. Try the Thinking Lab.'); }
 
 /* ---------- navigation ---------- */
 let current = 'home';
@@ -238,12 +241,9 @@ ACT.home = () => goHome(false);
 /* ---- Tutorial (first-run walkthrough per profile) ---- */
 const Tutorial = {
   steps: [
-    { text: 'Welcome to BrainHive! I\'m Brainy, your learning coach. 🐝', icon: '🐝' },
-    { text: 'Pick any game to start. Each one has stages to climb — the more you do, the more stars you earn!', icon: '🎮' },
-    { text: 'Your stars are shown at the top. All three games feed the same star total!', icon: '⭐' },
-    { text: 'A grown-up can turn on AI for smarter feedback. Tap ⚙️ to find the settings.', icon: '🤖' },
-    { text: 'Use the 🔊 button to hear questions read aloud, and the sound button to mute effects.', icon: '🔊' },
-    { text: 'That\'s it — go earn your first star! Good luck! 🍀', icon: '🏁' }
+    { text: 'Pick a zone to find a challenge. Try puzzles, spelling or a new way of thinking.', icon: '🐝' },
+    { text: 'Earn stars as you play. Open My Progress to see your stars, skills and badges.', icon: '⭐' },
+    { text: 'Your bee is saved in this browser. Use Switch player when someone else wants a turn.', icon: '🏁' }
   ],
   shown() { return store.get('tut-done', false); },
   start() {
@@ -285,10 +285,31 @@ ACT.pickProfile = b => {
   toast('Welcome back, ' + Profile.current + '!');
 };
 ACT.newProfile = () => {
-  openModal(`<h2>New bee</h2><label class="lbl">Name</label><input id="npName" maxlength="12" placeholder="e.g. Grace"><label class="lbl" style="margin-top:.7rem">Choose your hive colour</label><div class="hiverow" id="hiveRow">${HIVE_KEYS.map((k, i) => `<button class="hivedot${i === 0 ? ' on' : ''}" data-hive="${k}" aria-label="${k}" style="background:${HIVES[k].tint};border-color:${HIVES[k].ring}"><span style="background:${HIVES[k].ring}"></span></button>`).join('')}</div><div class="row mt2"><button class="btn" data-act="modalClose">Cancel</button><button class="btn primary" id="npOk">Start</button></div>`);
+  openModal(`<h2 id="newBeeTitle">Make your bee</h2><p class="small muted">Use a nickname. You don’t need your full name.</p><label class="lbl" for="npName">Nickname</label><input type="text" id="npName" maxlength="12" autocomplete="off" data-enter="#npOk" aria-describedby="npError"><p id="npError" class="small" role="alert"></p><label class="lbl" style="margin-top:.7rem">Choose your hive colour</label><div class="hiverow" id="hiveRow">${HIVE_KEYS.map((k, i) => `<button class="hivedot${i === 0 ? ' on' : ''}" data-hive="${k}" aria-label="${k}" style="background:${HIVES[k].tint};border-color:${HIVES[k].ring}"><span style="background:${HIVES[k].ring}"></span></button>`).join('')}</div><div class="row mt2"><button class="btn" data-act="modalClose">Cancel</button><button class="btn primary" id="npOk">Start</button></div>`);
   let npHive = HIVE_KEYS[0];
   $('#hiveRow').onclick = (e) => { const d = e.target.closest('[data-hive]'); if (!d) return; npHive = d.dataset.hive; [...$('#hiveRow').children].forEach(c => c.classList.toggle('on', c === d)); };
-  $('#npOk').onclick = () => { const n = ($('#npName').value || '').trim(); if (!n) return; closeModal(); Profile.load(n); store.set('hive', npHive); reloadState(); loadXP(); Streak.load(); Achievements.load(); renderStars(false); enterGame(); toast('Welcome, ' + n + '!'); };
+  $('#npOk').onclick = () => {
+    const n = ($('#npName').value || '').trim();
+    const error = $('#npError');
+    if (!n) {
+      error.textContent = 'Add a nickname to continue.';
+      $('#npName').focus();
+      return;
+    }
+    const profileKey = value => value.toLowerCase().replace(/\s+/g, '_');
+    if (Profile.list().some(existing => profileKey(existing) === profileKey(n))) {
+      error.textContent = 'That bee already exists. Choose another nickname or switch player.';
+      $('#npName').focus();
+      return;
+    }
+    closeModal();
+    Profile.load(n);
+    store.set('hive', npHive);
+    reloadState(); loadXP(); Streak.load(); Achievements.load();
+    renderStars(false); enterGame();
+    toast('Welcome, ' + n + '!');
+  };
+  $('#npName').focus();
 };
 
 function renderHome() {
@@ -298,7 +319,7 @@ function renderHome() {
   const soon = !contentReady();
   const zc = (cls, g, icon, title, desc, stars, filtered) =>
     `<button class="gamecard ${cls}" data-act="open" data-g="${g}"><div class="gicon">${icon}</div><h2>${title}</h2>
-      <p>${desc}</p>${filtered && soon ? '<span class="band-tag">Coming soon</span>' : ''}<span class="gstars">⭐ ${stars}</span></button>`;
+      <p>${desc}</p>${filtered && soon ? '<span class="band-tag">Unavailable for this class</span>' : ''}<span class="gstars">⭐ ${stars}</span></button>`;
   // Streak & XP bar
   const sk = Streak.data || { count: 0, best: 0 };
   const streakHtml = sk.count > 0
@@ -314,7 +335,7 @@ function renderHome() {
     <div class="bubble">Hi ${esc(name)}! I'm Brainy, and this is our hive. Pick a zone and let's buzz! 🐝</div></div>
     <div class="row center mt" style="gap:8px;flex-wrap:wrap">
       <span class="chip sub">${esc(name)}'s hive</span>
-      <span class="chip sub" style="cursor:pointer" data-act="changeClassHome">📚 ${ThinkCfg.cls() || 'P4'} ${ThinkCfg.teacher() ? '🧑‍🏫' : ''} ✏️</span>
+      <button class="chip sub class-change" data-act="changeClassHome" aria-label="Change class, currently ${ThinkCfg.cls() || 'P4'}">📚 ${ThinkCfg.cls() || 'P4'} <span aria-hidden="true">→</span></button>
       ${streakHtml}
       <span class="xp-level-badge">⚡ ${xpLabel()}</span>
       <button class="btn sm" data-act="switchProfile">Switch player</button>
@@ -326,24 +347,24 @@ function renderHome() {
     </div>
     ${sibRow}
   </div>
-  <h3 class="sect">🧠 Mission Zones</h3>
+  <div class="zone-heading"><div><p class="hive-kicker">PICK A PLACE TO BEGIN</p><h2>Mission zones</h2></div><span class="small muted">Think · create · share</span></div>
   <div class="games">
     ${zc('puzzle','puzzle','🧩','Puzzle Lab','Critical thinking challenges. Solve, reason, decide.', S.puzzle || 0, true)}
     ${zc('spark','spark','⚡','Spark Studio','Creativity challenges. Imagine, invent, design.', S.spark || 0, true)}
     ${zc('team','team','🏗','Team Base','Collaboration challenges. Plan, share, build together.', S.team || 0, true)}
     ${zc('stage','stage','🎤','The Stage','Communication challenges. Speak, present, persuade.', S.stage || 0, true)}
   </div>
-  <h3 class="sect">📚 Subjects & Skills</h3>
+  <h2 class="sect">Subjects & skills</h2>
   <div class="games">
-    ${zc('school','school','📚','School Yard','Maths, English, Science & SST — UNEB-ready challenges.', S.school || 0, true)}
+    ${zc('school','school','📚','School Yard','Maths, English, Science & SST challenges.', S.school || 0, true)}
     ${zc('word','word','🔤','Word Hive','5 spelling topics, Beginner to Expert. Become Spelling Champion.', S.word || 0, true)}
     ${zc('think','think','💡','Thinking Lab','5 de Bono thinking tools, Starter to Master.', S.think || 0, false)}
   </div>
-  <h3 class="sect">📖 Story Packs</h3>
+  <h2 class="sect">Story packs</h2>
   <div class="games">
     ${zc('mgr','story','📖','Story Packs','Free-play story scenarios — no stages, just fun thinking.', S.mgr || 0, false)}
   </div>
-  <h3 class="sect">🎮 More games</h3>
+  <h2 class="sect">Play together</h2>
   <div class="games">
     <a class="gamecard" href="gamezone.html" style="text-decoration:none">
       <div class="gicon" aria-hidden="true">🎮</div><h2>Game Zone</h2>
@@ -351,7 +372,7 @@ function renderHome() {
       <span class="gstars">Play Game Zone &rarr;</span>
     </a>
   </div>
-  <p class="foot">Works offline on this device. Brainy can use AI too, if a grown-up switches it on with ⚙️.</p>`;
+  <p class="foot">Progress is saved in this browser. Grown-ups can manage optional AI in settings.</p>`;
 }
 ACT.open = b => {
   const g = b.dataset.g;
@@ -1375,9 +1396,9 @@ function classPickerHtml(classAct, teacherAct) {
     <img class="sc-logo" src="${SOMA_LOGO}" alt="Soma">
     <div class="sc-title"><h1>What class are you in?</h1><p>Pick your class to get the right challenges.</p></div>
     <div class="sc-cards">${THINK_CLASSES.map(c => `<button class="sc-card" data-act="${classAct}" data-c="${c.key}" aria-pressed="${c.key === cur}">
-      <b>${c.key}</b><span>Primary ${c.key.slice(1)}</span>${c.key === 'P6' || c.key === 'P7' ? '<span class="sc-soon">Coming soon</span>' : ''}</button>`).join('')}</div>
+      <b>${c.key}</b><span>Primary ${c.key.slice(1)}</span>${c.key === 'P6' || c.key === 'P7' ? '<span class="sc-soon">Thinking Lab only</span>' : ''}</button>`).join('')}</div>
     <p class="small">P6 and P7: only the Thinking Lab is open for now.</p>
-    <div class="sc-teach"><div><strong>Teacher mode</strong><small>${teachOn ? 'AI feedback is on' : 'Offline encouragement only'}</small></div>
+    <div class="sc-teach"><div><strong>Teacher mode</strong><small>${teachOn ? 'Uses AI only if set up in grown-up settings' : 'Offline encouragement'}</small></div>
       <button class="sc-toggle" data-act="${teacherAct}" aria-pressed="${teachOn}">${teachOn ? 'On' : 'Off'}</button></div>
   </div>`;
 }
@@ -1529,7 +1550,7 @@ const Think = {
   }
 };
 ACT.thClass = b => { ThinkCfg.setCls(b.dataset.c); ClassBand.set(classToBand(b.dataset.c)); toast('Class set to ' + b.dataset.c); Think.renderPick(); };
-ACT.thTeacher = () => { const v = !ThinkCfg.teacher(); ThinkCfg.setTeacher(v); Think.renderClassPick(); toast(v ? 'Teacher mode on — AI feedback enabled' : 'Teacher mode off — offline encouragement'); };
+ACT.thTeacher = () => { const v = !ThinkCfg.teacher(); ThinkCfg.setTeacher(v); Think.renderClassPick(); toast(v ? 'Teacher mode on' : 'Teacher mode off — offline encouragement'); };
 ACT.thChangeClass = () => Think.renderClassPick();
 /* Game-wide class gate handlers */
 ACT.classGate = b => {
@@ -1542,7 +1563,7 @@ ACT.classTeacherGate = () => {
   const v = !ThinkCfg.teacher();
   ThinkCfg.setTeacher(v);
   renderClassGate();
-  toast(v ? 'Teacher mode on — AI feedback enabled' : 'Teacher mode off — offline encouragement');
+  toast(v ? 'Teacher mode on' : 'Teacher mode off — offline encouragement');
 };
 ACT.changeClassHome = () => { renderClassGate(); show('class'); };
 ACT.thMode = b => Think.start(b.dataset.m);
@@ -1740,11 +1761,6 @@ const PACKS = {
     ]
   }
 };
-const SOON_PACKS = [
-  { icon: '🌱', title: 'School Garden Manager' },
-  { icon: '🏐', title: 'Netball Club Manager' },
-  { icon: '🦁', title: 'National Park Ranger Manager' }
-];
 const PILLAR_NAMES = ['Critical Thinking', 'Creativity', 'Collaboration', 'Communication'];
 /* ===== BrainHive v2.2 Academy: 72-scenario bank (from PRD) ===== */
 const TRACK_META = {
@@ -2636,7 +2652,7 @@ const Mgr = {
       <label class="lbl">1. Pick your pack</label>
       <div class="packs" id="mgPacks">${Object.values(PACKS).map(p => `<button class="pack ${p.id === Mgr.pack ? 'on' : ''}" data-act="mgPack" data-p="${p.id}">
         <div class="pi">${p.icon}</div><h3>${esc(p.title)}</h3><div class="small muted">${esc(p.sub)}</div><div class="small mt">${esc(p.role)}</div></button>`).join('')}
-        ${SOON_PACKS.map(p => `<div class="pack soon"><div class="pi">${p.icon}</div><h3>${esc(p.title)}</h3><div class="small muted">Coming soon</div></div>`).join('')}</div>
+      </div>
       <label class="lbl">2. How do you want to play? (about ${Mgr.mode === 'all' ? '25' : '7'} minutes)</label>
       <div class="pillrow" id="mgMode">
         <button class="choice ${Mgr.mode === 'all' ? 'on' : ''}" data-act="mgMode" data-m="all">All-Rounder (4 rounds)</button>
@@ -3015,7 +3031,7 @@ const CompDash = {
 ACT.openComp = () => CompDash.open();
 ACT.setBand = b => {
   const k = b.dataset.band;
-  if (ClassBand.BANDS[k] && !ClassBand.BANDS[k].ready) { toast('Coming soon! Content for ' + ClassBand.BANDS[k].label + ' is being built.'); return; }
+  if (ClassBand.BANDS[k] && !ClassBand.BANDS[k].ready) { toast('Content for ' + ClassBand.BANDS[k].label + ' is unavailable.'); return; }
   ClassBand.set(k);
   CompDash.open(); // refresh
   toast('Class band set to ' + ClassBand.label());

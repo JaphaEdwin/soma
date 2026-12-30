@@ -1,207 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Soma — Think. Create. Thrive.</title>
-<meta name="description" content="Soma brings learning games, assessment and career readiness tools to Ugandan learners and schools.">
+<title>Soma — A little play. A lot of thinking.</title>
+<meta name="description" content="Explore BrainHive learning activities for Ugandan primary learners, or play together in Soma’s two-player Game Zone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
-<!-- Nav -->
-<nav>
-  <div class="wrap">
-    <img src="assets/soma-logo.png" alt="Soma" class="nav-logo">
-    <button class="nav-mobile" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap nav-row" aria-label="Main navigation">
+    <a class="wordmark" href="index.html" aria-label="Soma home"><img src="assets/soma-logo.png" alt="Soma — Think. Create. Thrive."></a>
+    <button class="nav-mobile" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false"><span></span><span></span></button>
     <ul class="nav-links" id="nav-links">
-      <li><a href="#products">Products</a></li>
-      <li><a href="#brainhive">BrainHive</a></li>
-      <li><a href="gamezone.html">Game Zone</a></li>
-      <li><a href="#competencies">Framework</a></li>
-      <li><a href="#audiences">Who it's for</a></li>
-      <li><a href="#cta" class="nav-cta">Get early access</a></li>
+      <li><a href="#activities">Explore activities</a></li>
+      <li><a href="#how-it-works">How to play</a></li>
+      <li><a href="#grown-ups">For grown-ups</a></li>
+      <li><a href="brainhive.html" class="btn btn-small btn-dark">Open BrainHive <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
     </ul>
-  </div>
-</nav>
-
-<!-- Hero -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-text">
-      <div class="hero-tagline">AI-powered learning for Uganda</div>
-      <h1>Think. Create. <span class="gold">Thrive.</span></h1>
-      <p class="hero-desc">AI-powered competency development, assessment and employability readiness — built for Ugandan schools, learners and the world of work.</p>
-      <div class="hero-actions">
-        <a href="brainhive.html" class="btn btn-gold">Play BrainHive</a>
-        <a href="gamezone.html" class="btn btn-outline">Play Game Zone</a>
-        <a href="#cta" class="btn btn-primary">Get early access →</a>
-        <a href="#products" class="btn btn-outline">Explore products</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> Made for curious minds in Uganda</p>
+        <h1>A little play.<br>A lot of <em>thinking.</em></h1>
+        <p class="hero-desc">Puzzles to work out. Words to discover. Ideas to make your own. Explore learning through play with BrainHive.</p>
+        <div class="hero-actions"><a href="brainhive.html" class="btn btn-dark">Let’s play BrainHive <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#activities" class="text-link">Take a look around <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-notes"><span>Primary learning activities</span><span>Progress saved on this device</span></div>
       </div>
-    </div>
-    <div class="hero-visual">
-      <div class="hero-shapes">
-        <div class="hero-shape hs-1"><span class="ico">📊</span><span class="lab">Smart assessment &<br>diagnostic insights</span></div>
-        <div class="hero-shape hs-3"><span class="ico">🧠</span><span class="lab">AI tutor</span></div>
-        <div class="hero-shape hs-2"><span class="ico">🎯</span><span class="lab">4Cs mastery &<br>career readiness</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BrainHive -->
-<section class="brainhive" id="brainhive"><div class="wrap bh-layout"><div class="bh-text"><div class="bh-kicker">Part of Soma Schools</div><h2>BrainHive: learning games for primary classes</h2><p>Children pick their name and class, then play the levels set for their class. Classes P3 to P5 are ready. P6 and P7 are coming soon.</p><a href="brainhive.html" class="btn btn-gold">Play BrainHive</a></div><div class="bh-card"><h3>Three places to start</h3><div class="bh-zone"><strong>Puzzle Lab</strong>Work out problems step by step</div><div class="bh-zone"><strong>Word Hive</strong>Spelling and vocabulary</div><div class="bh-zone"><strong>Thinking Lab</strong>Explain, decide and speak up</div><div class="bh-levels"><span>Starter</span><span>Stretch</span><span>Expert</span></div></div></div></section>
-
-<!-- Brand Pillars -->
-<section class="pillars" id="pillars">
-  <div class="wrap">
-    <div class="gold-line"></div>
-    <h2>What Soma stands for</h2>
-    <p class="sub">Five values that shape everything we build.</p>
-    <div class="pillar-grid">
-      <div class="pillar-card"><div class="pillar-icon">💡</div><h3>Think</h3><p>Critical thinking, reasoning and evidence-based decisions.</p></div>
-      <div class="pillar-card"><div class="pillar-icon">🎨</div><h3>Create</h3><p>Creativity, communication and collaborative solutions.</p></div>
-      <div class="pillar-card"><div class="pillar-icon">🌱</div><h3>Thrive</h3><p>Progress, confidence, practical competence and career readiness.</p></div>
-      <div class="pillar-card"><div class="pillar-icon">🤝</div><h3>Trust</h3><p>Responsible AI, transparent evidence and human oversight.</p></div>
-      <div class="pillar-card"><div class="pillar-icon">📱</div><h3>Access</h3><p>Mobile-first, low-bandwidth and inclusive learning.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- Products -->
-<section class="products" id="products">
-  <div class="wrap">
-    <div class="gold-line"></div>
-    <h2>The Soma ecosystem</h2>
-    <p class="sub">One platform, three tracks — connecting school to career.</p>
-    <div class="product-grid">
-
-      <div class="product-card">
-        <div class="product-icon">🏫</div>
-        <h3>Soma Schools</h3>
-        <p>Curriculum-mapped assessments, teacher-reviewed feedback and diagnostic reporting for P4–P7 and S1–S4.</p>
-        <span class="product-tag tag-schools">Primary &amp; secondary</span>
-        <div class="brainhive-badge"><span class="bee">🐝</span> Includes BrainHive learning games</div>
-      </div>
-
-      <div class="product-card emerald-accent">
-        <div class="product-icon">🤖</div>
-        <h3>Soma Tutor</h3>
-        <p>Guided practice, explanations and revision linked to learning gaps — an AI study companion that works offline.</p>
-        <span class="product-tag tag-tutor">Guided practice</span>
-      </div>
-
-      <div class="product-card gold-accent">
-        <div class="product-icon">🚀</div>
-        <h3>Soma Career</h3>
-        <p>Adaptive competency testing and employability readiness for S6 leavers, university students and recent graduates.</p>
-        <span class="product-tag tag-career">Employability</span>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- Competency Framework -->
-<section class="competencies" id="competencies">
-  <div class="wrap">
-    <div class="comp-layout">
-      <div class="comp-text">
-        <div class="gold-line" style="margin:0 0 20px"></div>
-        <h2>The 4Cs competency framework</h2>
-        <p>Soma maps every learner's growth across ten competencies anchored in the CBC, grouped into four dimensions — building real-world skills from primary through to employment.</p>
-        <div class="comp-list">
-          <div class="comp-item"><span class="dot dot-green"></span>Critical thinking</div>
-          <div class="comp-item"><span class="dot dot-green"></span>Creativity</div>
-          <div class="comp-item"><span class="dot dot-emerald"></span>Communication</div>
-          <div class="comp-item"><span class="dot dot-emerald"></span>Collaboration</div>
-          <div class="comp-item"><span class="dot dot-gold"></span>Employability</div>
-          <div class="comp-item"><span class="dot dot-gold"></span>Problem-solving</div>
-          <div class="comp-item"><span class="dot dot-green"></span>Digital literacy</div>
-          <div class="comp-item"><span class="dot dot-emerald"></span>Numerical reasoning</div>
-          <div class="comp-item"><span class="dot dot-gold"></span>Verbal reasoning</div>
-          <div class="comp-item"><span class="dot dot-green"></span>Logical reasoning</div>
-        </div>
-      </div>
-      <div class="comp-visual">
-        <div class="comp-chart">
-          <div class="comp-ring">
-            <div class="comp-ring-label"><span class="num">10</span><span class="txt">competencies</span></div>
+      <div class="hive-preview">
+        <div class="preview-heading"><span class="mini-bee" aria-hidden="true">🐝</span><span>Inside BrainHive</span><span class="preview-class">P3 · Mystery buzz</span></div>
+        <div class="preview-paper">
+          <p class="eyebrow">A small question to get you thinking</p>
+          <h2>Which one<br>doesn’t belong?</h2>
+          <div class="question-grid" aria-label="Example choices: Mango, Banana, Chair, Orange">
+            <div><span aria-hidden="true">🥭</span>Mango</div><div><span aria-hidden="true">🍌</span>Banana</div><div><span aria-hidden="true">🪑</span>Chair</div><div><span aria-hidden="true">🍊</span>Orange</div>
           </div>
-          <div class="comp-floater cf-1">💡 Think</div>
-          <div class="comp-floater cf-2">🎨 Create</div>
-          <div class="comp-floater cf-3">🗣️ Communicate</div>
-          <div class="comp-floater cf-4">🤝 Collaborate</div>
+          <div class="preview-bottom"><span>Look closer. Think it through.</span><span aria-hidden="true">✓</span></div>
         </div>
+        <span class="preview-caption">One of the warm-up questions in the hive.</span>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Audiences -->
-<section class="audiences" id="audiences">
-  <div class="wrap">
-    <div class="gold-line"></div>
-    <h2>Built for everyone in the learning journey</h2>
-    <div class="audience-grid">
-      <div class="audience-card"><div class="audience-icon">👩‍🎓</div><h3>Learners</h3><p>Discover your strengths. Build your skills. Track your progress.</p></div>
-      <div class="audience-card"><div class="audience-icon">🏫</div><h3>Schools</h3><p>Better assessment feedback. Guided practice beyond the classroom.</p></div>
-      <div class="audience-card"><div class="audience-icon">👨‍👩‍👧</div><h3>Parents</h3><p>Understand learning gaps and support the next step.</p></div>
-      <div class="audience-card"><div class="audience-icon">🎓</div><h3>Universities</h3><p>Build practical competencies for internships and the world of work.</p></div>
-      <div class="audience-card"><div class="audience-icon">💼</div><h3>Employers</h3><p>Explore evidence of candidate competencies, with consent.</p></div>
-      <div class="audience-card"><div class="audience-icon">📈</div><h3>Investors</h3><p>A Uganda-first competency platform connecting education and employability.</p></div>
+  </section>
+  <div class="skill-strip" aria-label="Skills to practise"><div class="wrap"><span>Room to think for yourself.</span><span>Reason <i aria-hidden="true">·</i> Imagine <i aria-hidden="true">·</i> Explain <i aria-hidden="true">·</i> Work together</span></div></div>
+  <section class="activities wrap" id="activities">
+    <div class="section-heading"><div><p class="eyebrow">Find your starting point</p><h2>What will you explore today?</h2></div><p>Play on your own in BrainHive,<br>or share a game with a friend.</p></div>
+    <div class="activity-grid">
+      <article class="feature-card brainhive-card">
+        <div class="card-top"><span class="label">BrainHive</span><span class="card-index">01 / Learn & play</span></div>
+        <div class="activity-symbol" aria-hidden="true">🐝</div>
+        <h3>Big ideas start<br>with little questions.</h3>
+        <p>Explore spelling, school subjects and challenges in thinking, creativity, communication and collaboration.</p>
+        <div class="zone-tags"><span>Puzzle Lab</span><span>Word Hive</span><span>Thinking Lab</span><span>+ more</span></div>
+        <div class="card-foot"><span>P3–P5 activities<br><small>P5 content is a draft.</small></span><a href="brainhive.html" class="btn btn-dark">Open BrainHive <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </article>
+      <article class="feature-card gamezone-card">
+        <div class="card-top"><span class="label">Game Zone</span><span class="card-index">02 / Play together</span></div>
+        <div class="duo-art" aria-hidden="true"><span>1</span><i>×</i><span>2</span></div>
+        <h3>Your turn.<br>Their turn. Game on.</h3>
+        <p>Challenge a friend to a word battle, test your memory or go head to head in a maths duel. Two players, one device.</p>
+        <div class="zone-tags"><span>Word Battle</span><span>Math Duel</span><span>Memory Match</span></div>
+        <div class="card-foot"><span>Play side by side<br><small>Choose your difficulty.</small></span><a href="gamezone.html" class="btn btn-light">Open Game Zone <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </article>
     </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section" id="cta">
-  <div class="wrap">
-    <h2>Ready to transform learning in Uganda?</h2>
-    <p>Soma is launching with pilot schools in Kampala. Join the early-access programme and help shape the future of competency-based education.</p>
-    <a href="mailto:hello@somacity.co.ug" class="btn btn-gold">Request early access →</a>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <img src="assets/soma-logo.png" alt="Soma" class="footer-logo">
-        <p>AI-powered learning, assessment<br>and employability readiness.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Products</h4>
-        <a href="#products">Soma Schools</a>
-        <a href="#products">Soma Tutor</a>
-        <a href="#products">Soma Career</a>
-        <a href="brainhive.html">BrainHive</a>
-        <a href="gamezone.html">Game Zone</a>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <a href="#pillars">About SomaCity</a>
-        <a href="#competencies">Framework</a>
-        <a href="mailto:hello@somacity.co.ug">Contact</a>
-      </div>
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <a href="mailto:hello@somacity.co.ug">hello@somacity.co.ug</a>
-        <a href="https://www.somacity.co.ug/">www.somacity.co.ug</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; <span id="copyright-year">2026</span> SomaCity Uganda. All rights reserved.</span>
-    </div>
-  </div>
-</footer>
-
+  </section>
+  <section class="how-section" id="how-it-works"><div class="wrap">
+    <div class="section-heading"><div><p class="eyebrow">Getting into BrainHive</p><h2>Less setup.<br>More discovery.</h2></div><a class="text-link" href="brainhive.html">Start exploring <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <ol class="steps"><li><span class="step-number">01</span><h3>Make your bee.</h3><p>Choose a nickname and hive colour. Each player has their own progress on this browser.</p></li><li><span class="step-number">02</span><h3>Pick your class.</h3><p>Get challenges for your class. For P6 and P7, the Thinking Lab is available.</p></li><li><span class="step-number">03</span><h3>Find a challenge.</h3><p>Choose a zone, give it a go and earn stars as you play. See what you’ve earned in My Progress.</p></li></ol>
+  </div></section>
+  <section class="grown-ups wrap" id="grown-ups"><div class="grown-up-intro"><p class="eyebrow">For parents & teachers</p><h2>A few things<br>to know.</h2><p>Help a learner get started, then give them room to work things out.</p><a class="text-link" href="mailto:hello@somacity.co.ug">Contact Soma <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="faq-list">
+    <details open><summary>Which classes can use BrainHive?</summary><p>P3 and P4 share an activity set. P5 has draft activities that still need curriculum review. P6 and P7 can use the Thinking Lab; their other class activities are unavailable.</p></details>
+    <details><summary>Where is a learner’s progress saved?</summary><p>Names, stars and progress are saved in this browser on this device. They don’t sync across devices. Clearing browser data removes them, so keep using the same browser to continue.</p></details>
+    <details><summary>Does BrainHive need AI to work?</summary><p>No. The game starts with offline activities and encouragement. Optional AI settings are for grown-ups. If enabled, typed answers can be sent to the selected AI service. Avoid entering personal details.</p></details>
+    <details><summary>Can more than one learner use a device?</summary><p>Yes. Create a bee for each learner and use Switch player to change between them. For a two-player game, open Game Zone and take turns on the same device.</p></details>
+  </div></section>
+  <section class="closing wrap"><div><p class="eyebrow">Think. Create. Thrive.</p><h2>Follow that curiosity.</h2></div><a href="brainhive.html" class="btn btn-dark">Play BrainHive <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></section>
+</main>
+<footer class="wrap site-footer"><div><a class="wordmark" href="index.html" aria-label="Soma home"><img src="assets/soma-logo.png" alt="Soma — Think. Create. Thrive."></a><p>Learning through play. Made in Uganda.</p></div><div class="footer-links"><a href="brainhive.html">BrainHive</a><a href="gamezone.html">Game Zone</a><a href="mailto:hello@somacity.co.ug">Get in touch</a></div><div class="footer-bottom"><span>© <span id="copyright-year">2026</span> SomaCity Uganda</span><span>Think. Create. Thrive.</span></div></footer>
 <script src="assets/site.js" defer></script>
 </body>
 </html>

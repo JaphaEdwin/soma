@@ -31,7 +31,7 @@ For another OpenAI-compatible provider, set `PROVIDER`, `AI_BASE`, and `AI_MODEL
 
 ## Preview and checks
 
-Serve the site locally from this folder with `python -m http.server 8000`, then open `http://localhost:8000/`. The landing page links to the game. Check JavaScript syntax with:
+Serve the site locally from this folder with `python -m http.server 3000`, then open `http://localhost:3000/`. The landing page links to the game. Check JavaScript syntax with:
 
 ```powershell
 node --check assets/brainhive.js
@@ -39,6 +39,8 @@ node --check assets/site.js
 node --check worker/brainy-worker.js
 node --test worker/worker.test.mjs
 ```
+
+The current interface review and journey map are in [docs/current-user-journey.md](docs/current-user-journey.md).
 
 ## Before a wider launch
 

@@ -12,10 +12,15 @@ menuButton.addEventListener('click', () => {
   menuButton.setAttribute('aria-expanded', String(isOpen));
   menuButton.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
 });
-
 menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeMenu();
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    closeMenu();
+    menuButton.focus();
+  }
 });
-
+document.addEventListener('click', event => {
+  if (!event.target.closest('.nav-row')) closeMenu();
+});
+window.matchMedia('(min-width: 901px)').addEventListener('change', closeMenu);
 document.getElementById('copyright-year').textContent = new Date().getFullYear();

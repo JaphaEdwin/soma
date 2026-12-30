@@ -5,23 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BrainHive: Where little minds buzz</title>
 <meta name="description" content="Play BrainHive learning games for Ugandan primary classes, with offline activities and optional grown-up settings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/brainhive.css">
+<link rel="stylesheet" href="assets/brainhive-ui.css">
 </head>
 <body>
-<nav aria-label="Soma website" style="display:flex;flex-wrap:wrap;gap:8px 24px;padding:10px 16px;background:#F9F7EE;font-size:14px;font-weight:700">
-  <a href="index.html" style="color:#0B3D26;text-decoration:none">&larr; Back to Soma</a>
-  <a href="gamezone.html" style="color:#0B3D26;text-decoration:none">Play Game Zone &rarr;</a>
+<a class="game-skip" href="#game-main">Skip to activities</a>
+<nav class="soma-nav" aria-label="Soma website">
+  <a href="index.html" aria-label="Back to Soma home"><img src="assets/soma-logo.png" alt="Soma"></a>
+  <div><a href="gamezone.html">Game Zone →</a><a href="index.html#grown-ups">For grown-ups</a></div>
 </nav>
 <div id="topbar">
   <button class="brand" data-act="home"><img class="brandlogo" src="assets/brainhive-logo.png" alt="Soma"><span>BrainHive</span></button>
-  <span class="tag">Where little minds buzz</span>
+  <span class="tag">Your learning hive</span>
   <span class="grow"></span>
   <button id="aiChip" class="aichip off" data-act="settings" title="Brainy's AI helper (for grown-ups)">📴 Offline Brainy</button>
   <div class="starpill" id="starPill" title="Your stars">⭐ <b id="starNum">0</b></div>
   <button id="muteBtn" class="iconbtn" data-act="toggleMute" aria-label="Toggle sounds" title="Sound on/off">🔊</button>
   <button class="iconbtn" data-act="settings" aria-label="Grown-up settings">⚙️</button>
 </div>
-<main>
+<main id="game-main" tabindex="-1">
   <section id="s-home" class="screen"></section>
   <section id="s-class" class="screen hidden"></section>
   <section id="s-word" class="screen hidden"></section>

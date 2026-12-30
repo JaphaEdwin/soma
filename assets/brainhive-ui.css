@@ -1,0 +1,664 @@
+:root {
+  --font-head:'DM Sans','Trebuchet MS',sans-serif;
+  --font-body:'DM Sans','Trebuchet MS',sans-serif;
+  --ink:#203a2d;
+  --muted:#59675c;
+  --line:#dedfd3;
+  --bg:#faf8f0;
+  --card:#fffefa;
+  --purple:#397355;
+  --purple-d:#163e30;
+  --purple-l:#e9eddb;
+  --honey:#f0c35a;
+  --honey-d:#d5a642;
+  --honey-l:#f9efd0;
+  --shadow:0 4px 14px #163e3006;
+  --r:18px
+}
+
+body,body.soma-class {
+  background:var(--bg);
+  background-image:none
+}
+
+button,a,input,textarea,select,summary {
+  -webkit-tap-highlight-color:transparent
+}
+
+button:focus-visible,a:focus-visible {
+  outline:3px solid #397355;
+  outline-offset:4px
+}
+
+h1,h2,h3,.gamecard h2,.sect {
+  color:#163e30
+}
+
+.game-skip {
+  position:fixed;
+  top:-100px;
+  background:#163e30;
+  color:white;
+  padding:12px;
+  z-index:1000
+}
+
+.game-skip:focus {
+  top:8px
+}
+
+.soma-nav {
+  max-width:1120px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 24px;
+  gap:20px
+}
+
+.soma-nav img {
+  width:120px;
+  display:block
+}
+
+.soma-nav>div {
+  display:flex;
+  gap:26px
+}
+
+.soma-nav a {
+  font-size:.75rem;
+  color:#163e30;
+  text-decoration:none;
+  font-weight:600
+}
+
+.soma-nav a:hover {
+  text-decoration:underline;
+  text-underline-offset:4px
+}
+
+#topbar {
+  padding:12px max(24px,calc((100vw - 1072px)/2));
+  background:var(--bg);
+  gap:12px
+}
+
+#topbar .brand {
+  background:transparent;
+  border:none;
+  padding:0;
+  font-size:1.05rem;
+  letter-spacing:-.04em
+}
+
+.brandlogo {
+  display:none
+}
+
+.tag {
+  font-size:.68rem;
+  font-weight:500
+}
+
+.aichip {
+  box-shadow:none;
+  border:1px solid var(--line);
+  border-radius:6px;
+  font-size:.65rem;
+  padding:8px 10px;
+  background:var(--card)
+}
+
+.aichip.off {
+  background:var(--card)
+}
+
+.starpill {
+  border-radius:8px;
+  font-size:.8rem
+}
+
+.iconbtn {
+  background:#eeeee4;
+  border-radius:9px
+}
+
+.screen {
+  animation:none
+}
+
+main {
+  max-width:1120px;
+  padding:32px 24px 70px
+}
+
+#game-main:focus {
+  outline:none
+}
+
+.profile-picker {
+  max-width:760px;
+  margin:30px auto 80px;
+  text-align:center;
+  padding:50px 30px;
+  background:#e9eddb;
+  border:1px solid #d5ddc5;
+  border-radius:24px
+}
+
+.hive-kicker {
+  font-size:.62rem;
+  letter-spacing:.15em;
+  font-weight:700;
+  color:#397355;
+  margin-bottom:12px
+}
+
+.profile-picker h1 {
+  font-family:'Fraunces',Georgia,serif;
+  font-weight:500;
+  font-size:clamp(2rem,5vw,3.4rem);
+  letter-spacing:-.045em;
+  line-height:1.15
+}
+
+.picker-intro {
+  font-size:.88rem;
+  color:var(--muted);
+  margin:18px auto 30px;
+  max-width:430px
+}
+
+.pickgrid {
+  gap:16px;
+  margin-top:28px
+}
+
+.beecard {
+  width:140px;
+  min-height:140px;
+  justify-content:center;
+  background:var(--card);
+  border-radius:16px;
+  padding:20px 12px;
+  font-size:.86rem;
+  transition:transform .15s,border-color .15s
+}
+
+.beecard:hover {
+  transform:translateY(-3px);
+  border-color:#397355
+}
+
+.beecard.new {
+  border:1px dashed #7e9279
+}
+
+.beecard .plus {
+  background:#f5efd7;
+  color:#163e30;
+  width:60px;
+  height:60px
+}
+
+.picker-note {
+  font-size:.65rem;
+  color:var(--muted);
+  margin-top:30px
+}
+
+.card.hero {
+  background:#e9eddb;
+  border-color:#d5ddc5;
+  padding:26px;
+  margin-bottom:40px;
+  box-shadow:none
+}
+
+.avatar {
+  animation:none;
+  background:var(--honey-l);
+  border:1px solid #d6c68d;
+  width:58px;
+  height:58px;
+  font-size:1.8rem
+}
+
+.bubble {
+  background:transparent;
+  border:none;
+  padding:6px 10px;
+  font-weight:500;
+  font-size:1rem
+}
+
+.btn {
+  font-family:var(--font-body);
+  border-radius:9px;
+  box-shadow:none;
+  border:1px solid var(--line);
+  font-weight:600;
+  font-size:.9rem;
+  transition:background .15s,transform .15s
+}
+
+.btn.primary {
+  background:#163e30;
+  color:var(--card);
+  box-shadow:none;
+  border-color:#163e30
+}
+
+.btn.primary:hover {
+  background:#28543f
+}
+
+.btn.primary:active {
+  box-shadow:none
+}
+
+.btn.sm {
+  font-size:.72rem;
+  border-radius:7px
+}
+
+.chip.sub {
+  font-size:.72rem
+}
+
+.class-change {
+  font:inherit;
+  font-size:.72rem;
+  cursor:pointer;
+  border:1px solid #bbc8ad;
+  background:var(--card)
+}
+
+.zone-heading {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:22px
+}
+
+.zone-heading h2,.sect {
+  font-size:1.5rem;
+  font-weight:600;
+  letter-spacing:-.04em
+}
+
+.zone-heading .small {
+  font-size:.7rem
+}
+
+.sect {
+  margin:38px 0 22px
+}
+
+.games {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px
+}
+
+.gamecard {
+  border-radius:18px;
+  padding:24px;
+  background:var(--card);
+  box-shadow:none;
+  border:1px solid var(--line);
+  min-width:0
+}
+
+.gamecard h2 {
+  font-size:1.2rem;
+  letter-spacing:-.035em;
+  margin-bottom:10px
+}
+
+.gamecard p {
+  font-size:.8rem;
+  color:var(--muted);
+  line-height:1.65
+}
+
+.gamecard .gicon {
+  width:50px;
+  height:50px;
+  border-radius:13px;
+  font-size:1.6rem;
+  margin-bottom:24px
+}
+
+.gamecard .gstars {
+  font-size:.68rem;
+  background:#f5efd7;
+  border-radius:6px;
+  margin-top:20px
+}
+
+.gamecard:hover {
+  box-shadow:0 7px 18px #163e3009;
+  transform:translateY(-3px);
+  border-color:#8ba180
+}
+
+.gamecard:active {
+  transform:translateY(0)
+}
+
+.comp-btn {
+  box-shadow:none;
+  font-family:var(--font-body);
+  font-size:.75rem;
+  border-radius:8px
+}
+
+.xp-level-badge,.streak-pill {
+  border-radius:6px;
+  font-size:.65rem
+}
+
+.streak-pill {
+  background:#f0c35a
+}
+
+.streak-pill.cold {
+  background:#f6f3e7
+}
+
+.xp-bar-wrap {
+  height:22px;
+  box-shadow:none
+}
+
+.xp-bar-label {
+  font-size:.6rem
+}
+
+.xp-bar-fill {
+  background:#397355
+}
+
+.sc h1 {
+  font-family:'Fraunces',Georgia,serif;
+  font-size:2.4rem;
+  font-weight:500;
+  letter-spacing:-.04em
+}
+
+.sc {
+  font-family:var(--font-body);
+  gap:26px
+}
+
+.sc-logo {
+  display:none
+}
+
+.sc-title:before {
+  display:none
+}
+
+.sc-title p {
+  font-size:.85rem;
+  color:var(--muted);
+  margin-top:12px
+}
+
+.sc-card {
+  max-width:none;
+  min-height:160px;
+  border-width:1px;
+  border-radius:16px
+}
+
+.sc-card b {
+  font-family:var(--font-body);
+  font-weight:500;
+  font-size:2.5rem
+}
+
+.sc-card[aria-pressed="true"] {
+  background:#163e30;
+  border-color:#163e30
+}
+
+.sc-card .sc-soon {
+  font-size:.58rem;
+  background:#f5efd7
+}
+
+.sc-teach {
+  border-color:var(--line);
+  background:var(--card)
+}
+
+.sc-teach small {
+  display:block;
+  font-size:.7rem;
+  color:var(--muted)
+}
+
+.sc-toggle {
+  border-width:1px;
+  font-size:.8rem
+}
+
+.modal-card {
+  border-radius:20px;
+  background:var(--card)
+}
+
+.modal-card h2 {
+  letter-spacing:-.04em
+}
+
+.modal-card .small {
+  margin-top:10px
+}
+
+.modal-card label.lbl {
+  font-size:.8rem
+}
+
+#npError {
+  color:#a03825
+}
+
+.tut-card {
+  background:var(--card);
+  border-radius:20px
+}
+
+.foot {
+  font-size:.68rem;
+  color:var(--muted);
+  margin-top:34px
+}
+
+.band-tag {
+  font-size:.6rem
+}
+
+@media(max-width:850px) {
+  .games {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .tag {
+    display:none
+  }
+  .profile-picker {
+    margin-top:15px
+  }
+  .sc-cards {
+    gap:10px
+  }
+  .sc-card {
+    flex:1 1 110px
+  }
+  .zone-heading .small {
+    display:none
+  }
+}
+
+@media(max-width:540px) {
+  html {
+    font-size:17px
+  }
+  .soma-nav {
+    padding:15px 20px
+  }
+  .soma-nav img {
+    width:100px
+  }
+  .soma-nav>div {
+    gap:16px
+  }
+  .soma-nav a {
+    font-size:.65rem
+  }
+  #topbar {
+    padding:12px 20px;
+    gap:8px
+  }
+  #topbar .brand {
+    font-size:1rem
+  }
+  .aichip {
+    font-size:.58rem;
+    padding:7px
+  }
+  .iconbtn {
+    width:36px;
+    height:36px;
+    font-size:1rem
+  }
+  .starpill {
+    font-size:.7rem;
+    padding:6px 9px
+  }
+  main {
+    padding:24px 20px 50px
+  }
+  .profile-picker {
+    padding:36px 20px;
+    margin-bottom:30px
+  }
+  .picker-intro {
+    font-size:.85rem
+  }
+  .profile-picker h1 {
+    font-size:2.4rem
+  }
+  .hive-kicker {
+    font-size:.53rem
+  }
+  .card.hero {
+    padding:20px 14px;
+    margin-bottom:30px
+  }
+  .bubble {
+    font-size:.85rem
+  }
+  .avatar {
+    width:46px;
+    height:46px;
+    font-size:1.4rem
+  }
+  .games {
+    gap:12px
+  }
+  .gamecard {
+    padding:18px 14px;
+    border-radius:14px
+  }
+  .gamecard h2 {
+    font-size:1.05rem
+  }
+  .gamecard p {
+    font-size:.75rem
+  }
+  .gamecard .gicon {
+    width:43px;
+    height:43px;
+    margin-bottom:18px;
+    font-size:1.4rem
+  }
+  .gamecard .gstars {
+    font-size:.62rem;
+    padding:4px 8px
+  }
+  .zone-heading h2,.sect {
+    font-size:1.35rem
+  }
+  .sc h1 {
+    font-size:2rem
+  }
+  .sc-card {
+    min-height:125px;
+    flex-basis:85px
+  }
+  .sc-card span {
+    font-size:.75rem
+  }
+  .sc-card b {
+    font-size:2rem
+  }
+  .sc-teach {
+    padding:14px;
+    gap:10px
+  }
+  .sc-teach small {
+    font-size:.65rem
+  }
+  .sc-toggle {
+    min-width:65px
+  }
+  .sc-card .sc-soon {
+    font-size:.52rem
+  }
+  .picker-note {
+    font-size:.6rem
+  }
+}
+
+@media(max-width:360px) {
+  .games {
+    grid-template-columns:1fr
+  }
+  #topbar .aichip {
+    order:2
+  }
+  .soma-nav>div {
+    gap:10px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important
+  }
+}
+
+.btn {
+  background:#f0eee4
+}
+
+.chip.sub {
+  background:#fffefa;
+  color:#203a2d
+}
+
+.xp-bar-label {
+  color:#203a2d;
+  text-shadow:none
+}
+
+.streak-pill {
+  box-shadow:none
+}
