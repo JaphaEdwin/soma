@@ -222,6 +222,7 @@ function show(id) {
   $$('.screen').forEach(s => s.classList.add('hidden'));
   $('#s-' + id).classList.remove('hidden');
   current = id; window.scrollTo(0, 0);
+  document.body.classList.toggle('coaching-active', id === 'mgr' && !!$('#s-mgr .coach-game'));
   document.body.classList.toggle('soma-class', id === 'class');
 }
 function goHome(force) {
@@ -2706,6 +2707,7 @@ const Mgr = {
   renderChallenge() {
     const s = Mgr.st, { r, c } = s.queue[s.i], P = s.P, R = P.rounds[r];
     s.cur = { c, r }; s.busy = false; Mgr.stopTimer();
+    document.body.classList.toggle('coaching-active', c.scene === 'scouting');
     if (c.scene === 'scouting') {
       const root = $('#s-mgr');
       root.innerHTML = CoachingScene.render({ c, cash: s.cash, current: s.i + 1, total: s.queue.length });
@@ -2893,6 +2895,7 @@ const Mgr = {
   },
   finish() {
     const s = Mgr.st, P = s.P; s.done = true; leaveGuard = null;
+    document.body.classList.remove('coaching-active');
     let tier, stars, headline, line;
     const earned = s.log.reduce((a, l) => a + l.score, 0);
     if (s.mode === 'all') {

@@ -1,14 +1,16 @@
 .coach-game {
   --coach-ink: #193e31;
-  --coach-muted: #596b5e;
-  --coach-line: #d7ddce;
-  --coach-paper: #fffef8;
+  --coach-muted: #586858;
+  --coach-line: #d3d9c9;
+  --coach-paper: #fffdf5;
   --coach-green: #2f6049;
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 0 auto;
   color: var(--coach-ink);
 }
-
+.coaching-active .soma-nav, .coaching-active #topbar .tag, .coaching-active #aiChip { display: none; }
+.coaching-active #topbar { padding-block: 9px; }
+.coaching-active #game-main { max-width: 1180px; padding-top: 20px; }
 .coach-game svg { display: block; }
 .coach-game button { touch-action: manipulation; }
 .coach-game [hidden] { display: none !important; }
@@ -23,199 +25,79 @@
   white-space: nowrap;
   border: 0;
 }
-
-.coach-toolbar {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 22px;
-  margin-bottom: 22px;
-}
-.coach-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--coach-line);
-  border-radius: 9px;
-  background: transparent;
-  padding: 10px 13px;
-  min-height: 44px;
-  font-size: .75rem;
-  font-weight: 600;
-}
-.coach-back svg, .coach-next svg, .coach-arrow svg, .coach-game .btn svg {
-  width: 19px;
-  height: 19px;
-  flex-shrink: 0;
-}
-.coach-mission, .coach-wallet { display: flex; flex-direction: column; gap: 3px; }
-.coach-mission > span { font-size: .55rem; letter-spacing: .13em; font-weight: 700; }
-.coach-mission strong { font-size: .75rem; font-weight: 500; color: var(--coach-muted); }
+.coach-toolbar { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 18px; margin-bottom: 22px; }
+.coach-back { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--coach-line); border-radius: 8px; background: transparent; padding: 9px 12px; min-height: 42px; font-size: .75rem; font-weight: 600; }
+.coach-back svg, .coach-next svg, .coach-arrow svg, .coach-game .btn svg { width: 19px; height: 19px; flex-shrink: 0; }
+.coach-mission, .coach-wallet { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.coach-mission > span { font-size: .55rem; letter-spacing: .12em; font-weight: 700; }
+.coach-mission strong { font-size: .74rem; font-weight: 400; color: var(--coach-muted); }
 .coach-wallet { text-align: right; }
 .coach-wallet > span { font-size: .65rem; color: var(--coach-muted); }
-.coach-wallet strong { font-size: .95rem; letter-spacing: -.025em; font-weight: 700; font-variant-numeric: tabular-nums; }
-
-.coach-stage {
-  position: relative;
-  background: #e1e9dd;
-  border: 1px solid #cbd8c8;
-  border-radius: 22px;
-  overflow: hidden;
-}
-.coach-pitch { width: 100%; height: 228px; }
-.coach-location {
-  position: absolute;
-  z-index: 1;
-  top: 18px;
-  left: 26px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #345441;
-  font-size: .52rem;
-  font-weight: 700;
-  letter-spacing: .1em;
-}
-.coach-location > span:not(.coach-location-dot) { opacity: .5; }
-.coach-location-dot { width: 6px; height: 6px; border-radius: 50%; background: #477153; }
-.coach-scene-title {
-  position: absolute;
-  top: 56px;
-  left: 26px;
-}
-.coach-scene-title > span {
-  font-size: .55rem;
-  letter-spacing: .12em;
-  font-weight: 700;
-  color: #345441;
-}
-.coach-scene-title h1 {
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(1.9rem, 4vw, 2.65rem);
-  font-weight: 500;
-  letter-spacing: -.045em;
-  margin-top: 0;
-  line-height: 1.1;
-}
-.coach-conversation {
-  position: relative;
-  display: grid;
-  grid-template-columns: 100px 1fr;
-  gap: 22px;
-  align-items: start;
-  background: var(--coach-paper);
-  border: 1px solid #cbd8c8;
-  border-radius: 16px;
-  margin: -20px 20px 20px;
-  padding: 24px;
-  box-shadow: 0 4px 0 #c4d2bf;
-}
-.coach-portrait { width: 100%; height: auto; overflow: hidden; }
-#coachSpeakerArt { width: 100px; }
-.coach-speaker-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.coach-speaker-row h2 { font-size: .77rem; font-weight: 700; letter-spacing: -.015em; }
-.coach-read {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 38px;
-  padding: 4px 9px;
-  border: 1px solid var(--coach-line);
-  border-radius: 7px;
-  background: transparent;
-  font-size: .65rem;
-  color: var(--coach-muted);
-}
+.coach-wallet strong { overflow-wrap: anywhere; font-size: .95rem; letter-spacing: -.025em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.coach-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+.coach-title-row h1 { font-family: 'Fraunces', Georgia, serif; font-size: 2rem; font-weight: 500; letter-spacing: -.04em; }
+.coach-title-row > span { font-size: .67rem; color: var(--coach-muted); }
+.coach-workspace { display: grid; grid-template-columns: 1.13fr 1fr; gap: 28px; align-items: start; }
+.coach-stage { position: relative; background: #d4dfc5; border: 1px solid #b9c8af; border-radius: 16px; overflow: hidden; }
+.coach-world { position: relative; min-height: 366px; overflow: hidden; isolation: isolate; background: #d5dfc0 url('coaching-ground.webp') center center / cover; }
+#coachSpeakerArt { position: absolute; bottom: -34px; left: -2px; width: 245px; height: 365px; z-index: 1; pointer-events: none; }
+.coach-portrait { width: 100%; height: 100%; overflow: hidden; }
+.coach-conversation { position: relative; z-index: 2; margin: 84px 18px 36px 204px; padding: 20px; border: 1px solid #c7ceb8; border-radius: 12px; background: var(--coach-paper); box-shadow: 0 3px 0 #1b382318; }
+.coach-conversation:before { content: ''; position: absolute; left: -9px; top: 40px; width: 16px; height: 16px; background: var(--coach-paper); border-left: 1px solid #c7ceb8; border-bottom: 1px solid #c7ceb8; transform: rotate(45deg); }
+.coach-speaker-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.coach-speaker-row h2 { font-size: .76rem; font-weight: 700; line-height: 1.3; }
+.coach-read { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; padding: 5px 7px; background: transparent; color: var(--coach-muted); border: 1px solid #d8ddce; border-radius: 7px; font-size: .62rem; flex-shrink: 0; }
 .coach-read svg { width: 16px; height: 16px; }
-#coachDialogue { font-size: 1.05rem; line-height: 1.55; margin-top: 8px; min-height: 3.3em; max-width: 620px; }
-.coach-dialogue-controls { grid-column: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; }
-.coach-chapters { display: flex; gap: 5px; flex-wrap: wrap; }
-.coach-chapters button {
-  min-height: 36px;
-  padding: 6px 10px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--coach-muted);
-  font-size: .62rem;
-  font-weight: 500;
-}
-.coach-chapters button[aria-pressed="true"] { background: #edf0e2; color: var(--coach-ink); border-color: #d7ddc6; }
-.coach-chapters button:hover { background: #f1f1e7; }
-.coach-dialogue-arrows { display: flex; align-items: center; gap: 6px; }
-.coach-arrow, .coach-next {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 38px;
-  border: 1px solid var(--coach-line);
-  border-radius: 7px;
-  background: var(--coach-paper);
-  color: var(--coach-ink);
-  font-size: .68rem;
-  font-weight: 600;
-}
-.coach-arrow { width: 38px; }
-.coach-next { padding: 8px 12px; gap: 10px; background: #193e31; border-color: #193e31; color: #fffef8; }
+.coach-read > span { display: none; }
+#coachDialogue { font-size: 1rem; line-height: 1.6; margin-top: 10px; min-height: 8em; }
+.coach-dialogue-controls { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: #f4f2e6; border-top: 1px solid #becab0; padding: 10px 12px; }
+.coach-chapters { display: flex; flex-wrap: wrap; gap: 2px; }
+.coach-chapters button { min-height: 40px; padding: 7px 9px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--coach-muted); font-size: .64rem; font-weight: 500; }
+.coach-chapters button[aria-pressed="true"] { background: #e4e9d5; color: var(--coach-ink); border-color: #c7d2b5; }
+.coach-chapters button:hover { background: #e8ebdd; }
+.coach-dialogue-arrows { margin-left: auto; display: flex; align-items: center; gap: 5px; }
+.coach-arrow, .coach-next { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; border: 1px solid var(--coach-line); border-radius: 7px; background: var(--coach-paper); color: var(--coach-ink); font-size: .7rem; font-weight: 600; }
+.coach-arrow { width: 36px; }
+.coach-next { padding: 8px 11px; gap: 8px; background: #193e31; border-color: #193e31; color: #fffdf5; }
 .coach-arrow:disabled { opacity: .35; cursor: default; }
 .coach-next:hover, .coach-game .btn.primary:hover { background: #2e5c44; }
-
-.coach-decision { margin-top: 32px; }
-.coach-section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 20px; }
+.coach-section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 2px 0 16px; }
+.coach-section-heading h2 { font-size: 1.25rem; letter-spacing: -.035em; font-weight: 600; }
+.coach-section-heading > span { font-size: .64rem; color: var(--coach-muted); }
 .coach-kicker { font-size: .55rem; font-weight: 700; letter-spacing: .14em; color: var(--coach-muted); }
-.coach-section-heading h2 { font-size: 1.6rem; font-weight: 600; letter-spacing: -.045em; margin-top: 7px; }
-.coach-section-heading > p { font-size: .72rem; color: var(--coach-muted); line-height: 1.6; }
-.coach-players { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; border: 0; padding: 0; margin: 0; min-width: 0; }
-.coach-player {
-  display: flex;
-  position: relative;
-  flex-direction: column;
-  min-width: 0;
-  padding: 22px 24px 0;
-  border: 2px solid var(--coach-line);
-  border-radius: 16px;
-  background: var(--coach-paper);
-  cursor: pointer;
-  transition: border-color .16s, box-shadow .16s;
-}
-.coach-player:hover { border-color: #8da185; }
-.coach-player:has(input:checked) { border-color: var(--coach-green); box-shadow: 0 0 0 2px #2f604914; }
-.coach-player:has(input:focus-visible) { outline: 3px solid #397355; outline-offset: 4px; }
+.coach-players { border: 1px solid var(--coach-line); background: var(--coach-paper); border-radius: 13px; padding: 0; margin: 0; min-width: 0; overflow: auto; }
+.coach-comparison { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 16rem; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.coach-label-column { width: 25%; }
+.coach-comparison th, .coach-comparison td { padding: 15px 10px; vertical-align: middle; text-align: center; }
+.coach-comparison tbody th { font-size: .75rem; font-weight: 500; text-align: left; padding-left: 16px; }
+.coach-comparison tbody td, .coach-comparison tbody th { border-top: 1px solid var(--coach-line); }
+.coach-comparison td + td, .coach-comparison th + th { border-left: 1px solid #e3e6db; }
+.coach-comparison thead th { padding: 0; vertical-align: top; }
+.coach-comparison thead td { text-align: left; padding-left: 16px; }
+.coach-board-label { font-size: .61rem; line-height: 1.5; font-weight: 500; color: var(--coach-muted); }
+.coach-player { display: flex; flex-direction: column; align-items: center; position: relative; min-width: 0; padding: 14px 6px 12px; cursor: pointer; border-radius: 8px; }
+.coach-player:hover { background: #f4f4e8; }
+.coach-player:has(input:checked) { background: #e7eddb; box-shadow: inset 0 0 0 2px var(--coach-green); }
+.coach-player:has(input:focus-visible) { outline: 3px solid #397355; outline-offset: -3px; }
 .coach-player:has(input:disabled) { cursor: default; }
-.coach-player-radio {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(50%);
-  overflow: hidden;
-  opacity: 0;
-}
-.coach-player-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
-.coach-player-identity { display: flex; align-items: center; gap: 15px; min-width: 0; }
-.coach-player-identity > svg { width: 76px; height: 76px; flex-shrink: 0; }
-.coach-player-identity > span { display: flex; flex-direction: column; gap: 4px; }
-.coach-player-role { font-size: .5rem; letter-spacing: .12em; color: var(--coach-muted); font-weight: 600; }
-.coach-player-identity strong { font-size: 1.28rem; letter-spacing: -.04em; font-weight: 600; }
-.coach-radio-mark { display: grid; place-items: center; flex-shrink: 0; width: 21px; height: 21px; border: 1.5px solid #a4b19d; border-radius: 50%; margin-top: 4px; }
-.coach-player:has(input:checked) .coach-radio-mark { background: var(--coach-green); border-color: var(--coach-green); }
-.coach-player:has(input:checked) .coach-radio-mark:after { content: '✓'; color: #fffef8; font-size: 13px; line-height: 1; }
-.coach-stat { display: grid; grid-template-columns: 1fr auto; gap: 9px; align-items: center; padding-block: 18px; border-top: 1px solid var(--coach-line); }
-.coach-stat-label { display: block; font-size: .68rem; color: var(--coach-muted); }
-.coach-stat > strong { font-size: 1.3rem; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.coach-pass-bar { grid-column: 1 / -1; display: block; background: #e8ecdE; border-radius: 3px; height: 7px; overflow: hidden; }
-.coach-pass-bar > span { display: block; background: #618365; height: 100%; border-radius: 3px; }
-.coach-goals { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 17px 0; border-top: 1px solid var(--coach-line); }
-.coach-goals > strong { font-size: .86rem; font-weight: 600; }
-.coach-goals > strong > span { display: block; font-size: .65rem; color: var(--coach-muted); font-weight: 400; }
-.coach-price { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 17px 0; border-top: 1px solid var(--coach-line); }
-.coach-price > strong { font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.coach-price > strong > span { font-size: .57rem; font-weight: 500; color: var(--coach-muted); }
-.coach-select-label { display: flex; justify-content: center; align-items: center; gap: 16px; padding: 14px 0; margin-top: auto; border-top: 1px solid var(--coach-line); font-size: .75rem; font-weight: 600; }
-.coach-select-label svg { width: 17px; height: 17px; }
-.coach-player:has(input:checked) .coach-select-label { color: var(--coach-green); }
-.coach-definition { margin-top: 15px; color: var(--coach-muted); font-size: .7rem; }
-.coach-definition summary { width: fit-content; cursor: pointer; min-height: 34px; }
-.coach-definition p { max-width: 530px; font-size: .76rem; line-height: 1.65; padding: 8px 0; }
+.coach-player-radio { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; opacity: 0; }
+.coach-player > .coach-portrait { width: 80px; height: 88px; border-radius: 50%; background: #edf0e1; }
+.coach-player-name { font-size: .96rem; font-weight: 600; letter-spacing: -.025em; margin-top: 4px; }
+.coach-select-label { display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin-top: 4px; min-height: 24px; }
+.coach-radio-mark { display: grid; place-items: center; width: 17px; height: 17px; border: 1px solid #7c9073; border-radius: 50%; font-size: .6rem; }
+.coach-player:has(input:checked) .coach-radio-mark { background: var(--coach-green); border-color: var(--coach-green); color: var(--coach-paper); }
+.coach-comparison tbody td > strong { display: block; font-size: 1.2rem; font-weight: 600; letter-spacing: -.025em; }
+.coach-comparison small { display: block; font-size: .62rem; font-weight: 400; color: var(--coach-muted); margin-top: 3px; }
+.coach-pass-bar { display: block; width: 100%; height: 5px; margin: 7px 0 0; background: #e8ecde; border-radius: 2px; overflow: hidden; }
+.coach-pass-bar > span { display: block; height: 100%; background: #658368; border-radius: 2px; }
+.coach-comparison .coach-cost-row td > strong { font-size: .9rem; white-space: nowrap; }
+.coach-choice-action { margin-top: 10px; }
+.coach-choice-action .btn { width: 100%; }
+.coach-definition { margin-top: 9px; color: var(--coach-muted); font-size: .67rem; }
+.coach-definition summary { width: fit-content; cursor: pointer; min-height: 36px; display: flex; align-items: center; gap: 7px; list-style: none; }
+.coach-definition summary:before { content: '?'; display: grid; place-items: center; width: 17px; height: 17px; border: 1px solid #9caa90; border-radius: 50%; font-size: 11px; font-weight: 500; }
+.coach-definition summary::-webkit-details-marker { display: none; }
+.coach-definition p { font-size: .76rem; line-height: 1.65; padding: 7px 0 12px; }
 
 .coach-reason { border: 1px solid var(--coach-line); background: #eeefdf; border-radius: 16px; padding: 24px; margin-top: 24px; }
 .coach-reason-title { display: flex; align-items: center; gap: 9px; margin-bottom: 20px; }
@@ -252,6 +134,7 @@
 
 .coach-signing { text-align: center; background: #ecefdc; border: 1px solid #d2dcc4; border-radius: 22px; padding: 46px 24px; }
 .coach-signed-portrait { width: 150px; position: relative; margin: 28px auto; }
+.coach-signed-portrait > .coach-portrait { border-radius: 50%; background: #e0e7d2; }
 .coach-signed-portrait > span { position: absolute; right: 2px; bottom: 2px; display: grid; place-items: center; width: 35px; height: 35px; border: 3px solid #ecefdc; border-radius: 50%; background: var(--coach-green); color: var(--coach-paper); font-size: .9rem; }
 .coach-signing h1 { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.04em; font-weight: 500; }
 .coach-signing h1:focus { outline: none; }
@@ -262,83 +145,72 @@
 .coach-receipt dt { color: var(--coach-muted); font-size: .72rem; }
 .coach-receipt dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-@media (max-width: 700px) {
-  .coach-toolbar { gap: 12px; }
-  .coach-mission > span { font-size: .46rem; }
-  .coach-mission strong { font-size: .65rem; }
-  .coach-wallet strong { font-size: .8rem; }
-  .coach-wallet > span { font-size: .55rem; }
-  .coach-back { padding: 10px; gap: 4px; font-size: .65rem; }
-  .coach-back svg { width: 16px; height: 16px; }
-  .coach-pitch { height: 180px; }
-  .coach-conversation { grid-template-columns: 68px 1fr; gap: 14px; margin: -14px 14px 14px; padding: 18px; }
-  #coachSpeakerArt { width: 68px; }
-  .coach-dialogue-controls { flex-wrap: wrap; }
-  .coach-player { padding: 18px 16px 0; }
-  .coach-player-identity { flex-direction: column; gap: 12px; align-items: flex-start; }
-  .coach-player-identity > svg { width: 74px; height: 74px; }
-  .coach-stat { display: flex; flex-wrap: wrap; gap: 6px; }
-  .coach-stat-label { font-size: .65rem; }
-  .coach-stat > .coach-stat-label { flex: 1 1 100%; }
-  .coach-stat > strong { font-size: 1.45rem; }
-  .coach-pass-bar { width: 100%; margin-top: 3px; }
-  .coach-goals, .coach-price { flex-direction: column; align-items: flex-start; gap: 7px; }
-  .coach-price > strong { font-size: .85rem; }
-  .coach-section-heading > p { font-size: .66rem; }
-}
 
-@media (max-width: 440px) {
-  .coach-toolbar { margin-bottom: 16px; gap: 9px; }
-  .coach-back { min-width: 38px; }
+
+@media (max-width: 980px) and (min-width: 701px) {
+  .coach-workspace { gap: 18px; grid-template-columns: 1fr 1fr; }
+  #coachSpeakerArt { width: 190px; height: 285px; bottom: -20px; }
+  .coach-conversation { margin: 65px 12px 24px 155px; padding: 16px; }
+  #coachDialogue { font-size: .9rem; }
+  .coach-world { min-height: 320px; }
+  .coach-chapters button { padding-inline: 6px; font-size: .58rem; }
+  .coach-next { gap: 3px; padding-inline: 7px; }
+  .coach-comparison th, .coach-comparison td { padding-inline: 7px; }
+  .coach-comparison .coach-cost-row td > strong { font-size: .78rem; }
+}
+@media (max-width: 700px) {
+  .coaching-active #game-main { padding: 12px 16px 40px; }
+  .coaching-active #topbar { min-height: 50px; padding: 7px 16px; }
+  .coaching-active #topbar .brand { font-size: .9rem; }
+  .coaching-active #topbar .iconbtn { width: 34px; height: 34px; }
+  .coach-workspace { display: block; }
+  .coach-toolbar { gap: 10px; margin-bottom: 12px; }
+  .coach-back { width: 38px; min-height: 38px; padding: 8px; }
   .coach-back > span { display: none; }
+  .coach-mission > span { font-size: .48rem; }
   .coach-mission strong { font-size: .65rem; }
-  .coach-wallet strong { font-size: .76rem; }
-  .coach-stage { border-radius: 16px; }
-  .coach-location { top: 14px; left: 18px; font-size: .43rem; letter-spacing: .075em; gap: 6px; }
-  .coach-scene-title { top: 44px; left: 18px; }
-  .coach-scene-title > span { font-size: .48rem; }
-  .coach-scene-title h1 { font-size: 1.95rem; }
-  .coach-pitch { height: 160px; }
-  .coach-conversation { grid-template-columns: 52px 1fr; gap: 10px; padding: 15px 13px; margin: -8px 10px 12px; border-radius: 12px; }
-  #coachSpeakerArt { width: 52px; padding-top: 4px; }
-  .coach-speaker-row h2 { font-size: .7rem; }
-  .coach-read { padding: 5px; min-height: 34px; gap: 4px; font-size: .57rem; }
-  .coach-read svg { width: 14px; height: 14px; }
-  #coachDialogue { font-size: .94rem; min-height: 5.5em; margin-top: 8px; }
-  .coach-dialogue-controls { grid-column: 1 / -1; margin-top: 2px; gap: 10px; }
-  .coach-chapters { gap: 2px; }
-  .coach-chapters button { font-size: .55rem; padding: 6px; min-height: 34px; }
-  .coach-dialogue-arrows { margin-left: auto; }
-  .coach-next, .coach-arrow { min-height: 36px; }
-  .coach-next { padding: 6px 10px; font-size: .65rem; }
-  .coach-arrow { width: 36px; }
-  .coach-decision { margin-top: 27px; }
-  .coach-section-heading { display: block; margin-bottom: 17px; }
-  .coach-section-heading h2 { font-size: 1.5rem; }
-  .coach-section-heading > p { margin-top: 10px; font-size: .75rem; }
-  .coach-section-heading > p br { display: none; }
-  .coach-kicker { font-size: .5rem; }
-  .coach-players { gap: 10px; }
-  .coach-player { padding: 14px 13px 0; border-radius: 13px; }
-  .coach-player-top { gap: 2px; margin-bottom: 18px; }
-  .coach-radio-mark { width: 18px; height: 18px; margin-top: 0; position: absolute; top: 13px; right: 11px; }
-  .coach-player-identity > svg { width: 66px; height: 66px; }
-  .coach-player-identity strong { font-size: 1.18rem; }
-  .coach-player-role { font-size: .43rem; }
-  .coach-stat-label { font-size: .72rem; }
-  .coach-stat { padding-block: 14px; }
-  .coach-goals, .coach-price { padding-block: 14px; }
-  .coach-goals > strong { font-size: .9rem; }
-  .coach-goals > strong > span { font-size: .62rem; }
-  .coach-price > strong { font-size: .85rem; white-space: nowrap; letter-spacing: -.03em; }
-  .coach-price > strong > span { display: block; font-size: .53rem; letter-spacing: 0; }
-  .coach-select-label { padding: 12px 0; font-size: .7rem; gap: 5px; }
-  .coach-select-label svg { width: 14px; height: 14px; }
-  .coach-definition { font-size: .66rem; }
-  .coach-reason { padding: 20px 16px; }
+  .coach-wallet > span { font-size: .57rem; }
+  .coach-wallet strong { font-size: .8rem; }
+  .coach-title-row { margin-bottom: 12px; gap: 5px; display: block; }
+  .coach-title-row h1 { font-size: 1.7rem; line-height: 1.2; }
+  .coach-title-row > span { font-size: .61rem; display: block; margin-top: 4px; }
+  .coach-stage { border-radius: 12px; }
+  .coach-world { min-height: 214px; }
+  #coachSpeakerArt { width: 166px; height: 249px; left: -2px; bottom: -28px; }
+  .coach-conversation { margin: 29px 12px 21px 139px; padding: 13px; border-radius: 10px; }
+  .coach-conversation:before { top: 36px; left: -7px; width: 12px; height: 12px; }
+  .coach-speaker-row h2 { font-size: .74rem; }
+  .coach-read { width: 31px; min-height: 32px; padding: 4px; }
+  .coach-read svg { width: 15px; height: 15px; }
+  #coachDialogue { font-size: .94rem; line-height: 1.48; min-height: 6em; margin-top: 7px; }
+  .coach-dialogue-controls { padding: 6px 8px; gap: 6px; }
+  .coach-chapters button { font-size: .64rem; padding: 7px; min-height: 38px; }
+  .coach-arrow { width: 34px; }
+  .coach-next { padding: 7px 9px; gap: 5px; min-height: 38px; font-size: .7rem; }
+  .coach-dialogue-arrows { gap: 4px; }
+  .coach-decision { margin-top: 18px; }
+  .coach-section-heading { margin: 0 0 11px; }
+  .coach-section-heading h2 { font-size: 1.18rem; }
+  .coach-section-heading > span { font-size: .63rem; }
+  .coach-label-column { width: 24%; }
+  .coach-comparison th, .coach-comparison td { padding: 9px 9px; }
+  .coach-comparison thead td, .coach-comparison tbody th { padding-left: 12px; }
+  .coach-player { padding: 7px 4px 8px; }
+  .coach-player > .coach-portrait { width: 60px; height: 61px; }
+  .coach-player-name { font-size: .86rem; margin-top: 1px; }
+  .coach-select-label { margin-top: 3px; gap: 5px; }
+  .coach-comparison tbody th { font-size: .75rem; }
+  .coach-comparison tbody td > strong { font-size: 1.1rem; }
+  .coach-comparison small { font-size: .61rem; margin-top: 1px; }
+  .coach-comparison .coach-cost-row td > strong { font-size: .86rem; }
+  .coach-pass-bar { margin-top: 5px; height: 4px; }
+  .coach-definition { margin-top: 3px; font-size: .67rem; }
+  .coach-definition summary { min-height: 34px; }
+  .coach-reason { padding: 18px 16px; margin-top: 12px; }
+  .coach-reason-title { margin-bottom: 14px; }
   .coach-reason > label { font-size: 1rem; }
-  #coachReasonHelp { font-size: .72rem; }
-  .coach-game .btn { width: 100%; font-size: .76rem; padding: 12px 14px; gap: 12px; }
+  #coachReasonHelp { font-size: .73rem; }
+  .coach-game .btn { width: 100%; font-size: .79rem; padding: 12px 14px; gap: 12px; }
   .coach-result { padding: 22px 18px; }
   .coach-result-heading h2 { font-size: 1.28rem; }
   .coach-score { font-size: 1.7rem; flex-shrink: 0; }
@@ -347,13 +219,28 @@
   .coach-signing-preview { gap: 12px; }
   .coach-signing-preview > span { font-size: .61rem; }
   .coach-signing-preview strong { font-size: .83rem; }
-  .coach-marking-details summary { font-size: .65rem; }
-  .coach-signing { padding: 32px 18px; border-radius: 16px; }
-  .coach-signing h1 { font-size: 1.85rem; }
+  .coach-marking-details summary { font-size: .67rem; }
+  .coach-signing { padding: 30px 18px; border-radius: 14px; }
+  .coach-signing h1 { font-size: 1.8rem; }
   .coach-receipt > div { align-items: flex-start; }
-  .coach-receipt dd { font-size: .75rem; }
+  .coach-receipt dd { font-size: .77rem; }
 }
-
+@media (max-width: 359px) {
+  #coachSpeakerArt { width: 143px; height: 215px; }
+  .coach-conversation { margin-left: 113px; margin-right: 9px; padding: 12px; }
+  .coach-speaker-row { gap: 4px; }
+  .coach-speaker-row h2 { font-size: .69rem; }
+  #coachDialogue { font-size: .9rem; }
+  .coach-chapters button { font-size: .58rem; padding-inline: 5px; }
+  .coach-next { padding-inline: 7px; font-size: .65rem; }
+  .coach-arrow { width: 30px; }
+  .coach-player > .coach-portrait { width: 57px; height: 61px; }
+  .coach-player-name { font-size: .79rem; }
+  .coach-comparison tbody th { font-size: .68rem; }
+  .coach-comparison th, .coach-comparison td { padding-inline: 7px; }
+  .coach-comparison .coach-cost-row td > strong { font-size: .76rem; }
+  .coach-section-heading > span { font-size: .59rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   .coach-game *, .coach-game *:before, .coach-game *:after { transition: none !important; animation: none !important; }
 }

@@ -43,13 +43,19 @@ with sync_playwright() as p:
     for width in [320,375,390,540,768,1024,1440]:
         page.set_viewport_size({'width':width,'height':1000})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),f'Overflow at {width}'
-        assert page.locator('.coach-players').evaluate('(el)=>getComputedStyle(el).gridTemplateColumns.split(" ").length')==2
+        assert page.locator('.coach-comparison thead th').count()==2
     capture('scouting-desktop.png')
     page.set_viewport_size({'width':390,'height':844})
+    assert page.locator('.coach-cost-row').evaluate('(el)=>el.getBoundingClientRect().bottom') <= 844
+    page.locator('.coach-player').nth(1).click()
+    assert page.locator('#coachReason').is_hidden()
+    assert page.locator('#coachExplain').inner_text().startswith('Continue with Player Y')
+    page.locator('[data-coach-line="0"]').click()
     capture('scouting-mobile.png')
     page.locator('#coachNext').click()
     assert page.locator('#coachSpeaker').inner_text()=='Scout A'
     assert '88%' in page.locator('#coachDialogue').inner_text()
+    capture('scout-a-mobile.png')
     page.evaluate('window.originalVoiceSay=Voice.say; Voice.say=(text)=>{window.lastSpoken=text; return true;}')
     page.locator('#coachRead').click()
     assert '4,000,000 Ugandan shillings' in page.evaluate('window.lastSpoken')
@@ -57,16 +63,18 @@ with sync_playwright() as p:
     page.locator('#coachNext').click()
     assert page.locator('#coachSpeaker').inner_text()=='Scout B'
     assert '55%' in page.locator('#coachDialogue').inner_text()
+    capture('scout-b-mobile.png')
     page.locator('#coachRead').click()
     assert '4,500,000 Ugandan shillings' in page.evaluate('window.lastSpoken')
     page.evaluate('Voice.say=()=>false')
     page.locator('#coachRead').click()
     assert 'not available' in page.locator('#toast').inner_text()
     page.evaluate('Voice.say=window.originalVoiceSay')
-    assert page.locator('.coach-player').nth(0).inner_text().find('88%')>=0
+    assert '88%' in page.locator('.coach-comparison tbody').inner_text()
     page.locator('#coachNext').click()
-    assert page.locator('input[name="mopt"]').nth(0).evaluate('(el)=>el===document.activeElement')
-    page.keyboard.press('Space')
+    assert page.locator('input[name="mopt"]:checked').evaluate('(el)=>el===document.activeElement')
+    page.keyboard.press('ArrowLeft')
+    page.locator('#coachExplain').click()
     assert page.locator('#coachReason').is_visible()
     page.locator('#mText').fill('He keeps the ball with 88 percent passing and saves money.')
     page.locator('[data-coach-line="0"]').click()
@@ -110,6 +118,7 @@ with sync_playwright() as p:
     assert page.evaluate('Mgr.st.cash')==6000000
     page.evaluate('Mgr.mode="0"; Mgr.start()')
     page.locator('.coach-player').nth(1).click()
+    page.locator('#coachExplain').click()
     page.locator('#mText').fill('I chose the player who scores more goals.')
     page.locator('#mSubmit').click()
     page.locator('[data-act="mgConfirm"]').click()
@@ -123,6 +132,7 @@ with sync_playwright() as p:
     assert page.locator('.coach-game').count()==0
     page.evaluate('() => { Mgr.pack="club"; Mgr.mode="all"; Mgr.start(); show("mgr"); window.savedMarkText=markText; markText=()=>new Promise(resolve=>window.finishDelayedMark=resolve); }')
     page.locator('.coach-player').nth(0).click()
+    page.locator('#coachExplain').click()
     page.locator('#mText').fill('He passes well and costs less money.')
     page.locator('#mSubmit').click()
     assert page.locator('#mSubmit').is_disabled()
@@ -141,6 +151,11 @@ with sync_playwright() as p:
     page.evaluate('document.querySelector("#toast").classList.remove("show")')
     page.mouse.move(0,0)
     capture('scouting-mobile.png')
+    page.set_viewport_size({'width':320,'height':700})
+    page.evaluate('document.documentElement.style.fontSize="200%"')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert page.locator('#coachNext').evaluate('(el)=>el.getBoundingClientRect().right') <= 320
+    page.evaluate('document.documentElement.style.fontSize=""')
     page.set_viewport_size({'width':1440,'height':1100})
     capture('scouting-desktop.png')
     assert not errors,errors

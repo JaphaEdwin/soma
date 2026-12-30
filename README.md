@@ -41,7 +41,7 @@ node --check worker/brainy-worker.js
 node --test worker/worker.test.mjs
 ```
 
-The first Kampala Club Manager challenge uses the illustrated scouting scene in `assets/coaching.js`, `assets/coaching.css` and `assets/coaching-art.svg`. It keeps the existing scoring and signing costs. The later challenges and the Market Day pack retain their current layouts.
+The first Kampala Club Manager challenge uses the illustrated scouting scene in `assets/coaching.js`, `assets/coaching.css`, `assets/coaching-cast.webp` and `assets/coaching-ground.webp`. The speaking characters share one image sheet, and the comparison board uses shared rows for passing, goals and cost. It keeps the existing scoring and signing costs. The later challenges and the Market Day pack retain their current layouts.
 
 For the coaching browser check, install Playwright for Python and Chromium, start the local server above, then run `python tests/coaching-flow.py`. Use `--browser /path/to/chromium` to select a browser and `--artifacts /path/to/screenshots` to save captures. The check covers player selection, dialogue, narration, score adjustments, signing both players, budget accounting, late feedback after leaving, and continuation into the existing story.
 
